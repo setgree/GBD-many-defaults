@@ -4,6 +4,7 @@ title: "Presentation meaningfully affects the efficacy of plant-based defaults: 
 author: "Seth Ariel Green, Kenjin Chang, Natalia Lawrence and Maya B. Mathur"
 date: "`r Sys.Date()`"
 output:
+  word_document: default
   html_document:
     df_print: paged
 bibliography: "GBD-defaults.bib"
