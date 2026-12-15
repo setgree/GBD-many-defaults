@@ -69,6 +69,11 @@ fmt_wilson <- function(est, lo, hi) {
 # The same, from a list with rate, ci_low, ci_high (see results-estimates.R)
 fmt_rate <- function(rate) fmt_wilson(rate$rate, rate$ci_low, rate$ci_high)
 
+# Table cells at two decimals, from proportions: a share, e.g. "12.65% [10.46, 15.22]",
+# and a difference in percentage points, e.g. "2.22 [-2.36, 6.80]"
+rate_cell <- function(p, lo, hi) sprintf("%.2f%% [%.2f, %.2f]", 100 * p, 100 * lo, 100 * hi)
+effect_cell <- function(est, lo, hi) sprintf("%.2f [%.2f, %.2f]", 100 * est, 100 * lo, 100 * hi)
+
 # One-function files (MAP-reduction-meta style)
 source("./scripts-and-functions/sum-lm-robust.R")
 source("./scripts-and-functions/arm-proportions.R")

@@ -64,6 +64,16 @@ setup_dissatisfaction  <- lapply(setNames(arms, arms), \(arm) arm_rate("dissat_p
 choices_dissatisfaction <- lapply(setNames(arms, arms), \(arm) arm_rate("dissat_choices", arm))
 recalled_meal          <- lapply(setNames(arms, arms), \(arm) arm_rate("manip_ok", arm))
 
+# Treatment 2 tofu choosers who said they had ordered chicken, and each arm's uptake
+# counting only participants who knew they had ordered tofu (chose tofu and recalled it)
+t2_tofu_choosers <- filter(df, condition == "T2", chose_veg == 1)
+n_t2_tofu_choosers <- nrow(t2_tofu_choosers)
+n_t2_tofu_misrecalled <- sum(t2_tofu_choosers$manip_ok == 0, na.rm = TRUE)
+knowing_uptake <- df |>
+  group_by(condition) |>
+  summarise(rate = mean(chose_veg == 1 & manip_ok %in% 1), .groups = "drop") |>
+  with(setNames(rate, condition))
+
 setup_effects_estimates <- df |> sum_lm_robust(dissat_presentation, condition, dgts = 10)
 setup_effect <- lapply(setNames(treatment_arms, treatment_arms),
                        \(arm) effect_of(setup_effects_estimates, paste0("condition", arm)))
@@ -78,6 +88,24 @@ norms_by_meal <- df |>
 norms_tofu <- with(filter(norms_by_meal, meal_chosen == "Tofu"), setNames(mean_estimate, condition))
 norms_chicken_range <- range(filter(norms_by_meal, meal_chosen == "Chicken")$mean_estimate)
 norms_tofu_t2_to_t4_range <- range(norms_tofu[c("T2", "T3", "T4")])
+
+# perceived plant-based uptake: the slider asks what percent will select the meal the
+# participant selected, so a chicken chooser's answer implies 100 minus it for tofu.
+# The gap is perceived minus actual tofu share in the same arm.
+perceptions <- df |>
+  mutate(perceived_tofu = ifelse(meal_chosen == "Tofu", norms_estimate, 100 - norms_estimate) / 100,
+         perception_gap = perceived_tofu - chose_veg)
+perceived_tofu_estimates <- lm_robust(perceived_tofu ~ 0 + condition, data = perceptions,
+                                      se_type = "HC2", alpha = 0.05) |> tidy()  # each arm's mean, 95% CI
+perception_gap_estimates <- lm_robust(perception_gap ~ 0 + condition, data = perceptions,
+                                      se_type = "HC2", alpha = alpha) |> tidy()
+perceived_tofu_effects_estimates <- perceptions |> sum_lm_robust(perceived_tofu, condition, dgts = 10)
+perceived_tofu_effect <- lapply(setNames(treatment_arms, treatment_arms),
+                                \(arm) effect_of(perceived_tofu_effects_estimates, paste0("condition", arm)))
+
+# pooled across arms: mean perceived tofu share (99% CI) and the actual share
+perceived_tofu_overall <- lm_robust(perceived_tofu ~ 1, data = perceptions, se_type = "HC2", alpha = alpha) |> tidy()
+uptake_overall <- mean(df$chose_veg)
 
 # Exploratory contrasts -------------------------------------------------------------
 
@@ -96,13 +124,58 @@ checkbox_vs_inclusivity_uptake               <- arm_contrast("chose_veg", "T3", 
 checkbox_vs_preselected_uptake               <- arm_contrast("chose_veg", "T1", "T2")
 checkbox_vs_preselected_dissatisfaction      <- arm_contrast("dissat_chosen", "T1", "T2")
 
-# heterogeneous effects by age (above vs. below the median)
+# heterogeneous effects on uptake: each arm's effect within two subgroups, and the
+# difference between them (the arm x subgroup interaction). Age is split at the median,
+# gender compares women and men, education compares those with and without a four-year degree.
 median_age <- median(df$age)
-age_interaction_estimates <- lm_robust(chose_veg ~ condition * I(age >= median_age), data = df,
-                                       se_type = "HC2", alpha = alpha) |> tidy()
-age_interaction_t2 <- age_interaction_estimates[age_interaction_estimates$term == "conditionT2:I(age >= median_age)TRUE", ]
-t2_effect_younger <- age_interaction_estimates$estimate[age_interaction_estimates$term == "conditionT2"]
-t2_effect_older   <- t2_effect_younger + age_interaction_t2$estimate
+subgroups <- df |>
+  mutate(older = as.integer(age >= median_age),
+         male = case_when(gender == "Male" ~ 1L, gender == "Female" ~ 0L),
+         four_year_degree = as.integer(education_num >= 5))
+moderators <- c("older", "male", "four_year_degree")
+
+# Gender compares women and men only. The pre-analysis plan's model (condition * gender) also
+# includes the 62 participants in smaller categories. Those estimates rest on a handful of
+# people per arm, so the paper doesn't report them:
+#   - Prefer to self-identify (n = 5): two in T1 and one in T3, all of whom chose chicken, and
+#     two in T4, both of whom chose tofu; none in Control or T2. The T1 interaction comes out at
+#     -82 pp with p < .001, but only because both T1 participants made the same choice, which
+#     leaves almost no variance to estimate. With five participants we don't read anything into it.
+#   - Non-binary (n = 46, 4 to 14 per arm): none of the 12 in Control and T1 chose tofu, versus
+#     8 of 14 in T2, so the T2 interaction is +33 pp (p = .02). Suggestive, but from about nine
+#     people per arm.
+#   - Prefer not to say (n = 11): too few to estimate.
+# To reproduce:
+# lm_robust(chose_veg ~ condition * gender, data = df, se_type = "HC2", alpha = alpha) |> tidy()
+
+subgroup_effects <- lapply(moderators, \(moderator) lapply(0:1, \(level) {
+  subgroup <- filter(subgroups, .data[[moderator]] == level)
+  subgroup |>
+    sum_lm_robust(chose_veg, condition, dgts = 10) |>
+    filter(term != "(Intercept)") |>
+    mutate(arm = sub("condition", "", term), moderator = moderator, level = level, n = nrow(subgroup))
+}) |> bind_rows()) |> bind_rows()
+
+subgroup_differences <- lapply(moderators, \(moderator) {
+  lm_robust(as.formula(paste("chose_veg ~ condition *", moderator)),
+            data = filter(subgroups, !is.na(.data[[moderator]])), se_type = "HC2", alpha = alpha) |>
+    tidy() |>
+    filter(grepl(":", term)) |>
+    transmute(arm = sub("condition(T[1-4]):.*", "\\1", term), moderator = moderator,
+              estimate, ci_low = conf.low, ci_high = conf.high, p_value = p.value)
+}) |> bind_rows()
+
+difference_by <- function(moderator_name) {
+  with(filter(subgroup_differences, moderator == moderator_name), setNames(estimate, arm))
+}
+age_differences       <- difference_by("older")             # older minus younger
+gender_differences    <- difference_by("male")              # men minus women
+education_differences <- difference_by("four_year_degree")  # degree minus no degree
+
+t2_effect_younger <- with(filter(subgroup_effects, moderator == "older", level == 0, arm == "T2"), estimate)
+t2_effect_older   <- with(filter(subgroup_effects, moderator == "older", level == 1, arm == "T2"), estimate)
+n_gender_other       <- sum(is.na(subgroups$male))              # non-binary, self-described, or declined
+n_education_declined <- sum(is.na(subgroups$four_year_degree))
 
 # dietary identity from the free-text item; vegetarians, vegans, and pescatarians avoid meat
 diet_categories <- df |> mutate(diet_category = classify_diet(diet_text))

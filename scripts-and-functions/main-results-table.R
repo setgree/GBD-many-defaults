@@ -1,10 +1,8 @@
 #' Table 2: the two primary outcomes by arm. Rates and effects are shown to two
 #' decimals so that each displayed rate minus control's equals the displayed effect.
-#' Expects df (load-survey-data.R), arm_proportions and sum_lm_robust (functions.R).
+#' Expects df (load-survey-data.R), and arm_proportions, sum_lm_robust, rate_cell, and
+#' effect_cell (functions.R).
 #' Output: `table_2`, a data frame ready for knitr::kable().
-
-rate_cell <- function(p, lo, hi) sprintf("%.2f%% [%.2f, %.2f]", 100 * p, 100 * lo, 100 * hi)
-effect_cell <- function(est, lo, hi) sprintf("%.2f [%.2f, %.2f]", 100 * est, 100 * lo, 100 * hi)
 
 outcome_columns <- function(outcome, rate_name, effect_name) {
   rates <- df |> arm_proportions(!!rlang::sym(outcome)) |>

@@ -1,7 +1,11 @@
 ---
 title: "Presentation meaningfully affects the efficacy of plant-based defaults: evidence
   from an online experiment"
-author: "Seth Ariel Green, Kenjin Chang, Natalia Lawrence and Maya B. Mathur"
+author:
+  - "Seth Ariel Green^a^, Kenjin Chang^b^, Natalia Lawrence^c^ and Maya B. Mathur^a^"
+  - "^a^ Quantitative Sciences Unit, Stanford University, USA"
+  - "^b^ Greener by Default, USA"
+  - "^c^ University of Exeter, UK"
 date: "`r Sys.Date()`"
 output:
   word_document: default
@@ -35,7 +39,7 @@ source('./scripts-and-functions/results-estimates.R')  # -> every estimate cited
 
 # Introduction
 
-Animal agriculture is a leading cause of climate change, zoonotic outbreak, and public health challenges, as well as a major ethical crisis in its own right [@poore2018; @crippa2021; @espinosa2020; @willett2019; @kuruc2023; @rohr2019]. However, curbing consumption of meat and animal products (MAP) has proven challenging because raising and killing animals for food is widely considered normal and desirable [@piazza2015]. To address this, advocates and officials have pursued a variety of strategies, such as messaging campaigns, norms-based interventions, and changes to the contexts in which food is consumed [@chang2023; @chang2026; @camp2019; @mathur2021meta]. To date, none of these strategies has proved consistently effective across contexts, and MAP consumption is expected to rise over the coming decades as population rises and incomes grow [@green2026; @oecdfao2025; @milford2019].
+Animal agriculture is a leading cause of climate change, zoonotic outbreaks, and public health challenges, as well as a major ethical crisis in its own right [@poore2018; @crippa2021; @espinosa2020; @willett2019; @kuruc2023; @rohr2019]. However, curbing consumption of meat and animal products (MAP) has proven challenging because raising and killing animals for food is widely considered normal and desirable [@piazza2015]. To address this, advocates and officials have pursued a variety of strategies, such as messaging campaigns, norms-based interventions, and changes to the contexts in which food is consumed [@chang2023; @chang2026; @camp2019; @mathur2021meta]. To date, none of these strategies has proved consistently effective across contexts, and MAP consumption is expected to rise over the coming decades as population rises and incomes grow [@green2026; @oecdfao2025; @milford2019].
 
 In the academic literature, the two main strands of evaluated MAP reduction strategies investigate either attempts to persuade people to change their diets (sometimes called "conscious determinants" of eating behavior [@bianchi2018conscious]) or choice architecture approaches, which are changes to the "microenvironments" in which food choices are made [@bianchi2018]. A third, smaller literature investigates messages that manipulate the perceived popularity of meat- vs. plant-based eating [@sparkman2021; @sparkman2020; @aldoh2024; see @weikertova2024 for a review], while scattered papers look at changes to price, sensory qualities, procurement strategies, or learned responses [@garnett2021price; @fiorentini2020; @djojosoeparto2024; @camp2019].
 
@@ -43,7 +47,7 @@ Among choice architecture approaches, plant-based defaults are often touted as t
 
 Our paper asks two related questions about the effectiveness of plant-based defaults. First, how do changes in the *design* of a default affect plant-based uptake and reactance? Second, does adding an explicit appeal to participants' values change defaults' efficacy?
 
-We answer these questions with a pre-registered, five-arm online experiment that tests four different plant-based defaults against a control group. Our primary outcomes are uptake of plant-based options and dissatisfaction with one's chosen meal, our primary measure of reactance. The treatments vary both the action needed to select a meat-based meal (Treatment 1, which required selecting a meat-based option to opt out, vs. Treatment 2, which required unchecking a pre-checked box for the plant-based option) and the absence or inclusion of an explicit justification of plant-based defaults (Treatments 1 and 2 vs. Treatments 3 and 4; Treatment 3 provided a dietary inclusivity framing while Treatment 4 appealed to sustainability goals). Our intent is to round out the evidence base for the leading choice architecture approach to reducing MAP consumption: not just where, when, and for how long defaults' effects last, but how to design them to work most effectively.
+We answer these questions with a pre-registered, five-arm online experiment that tests four different plant-based defaults against a control group. Our primary outcomes are uptake of plant-based options and dissatisfaction with one's chosen meal, our primary measure of reactance. The treatments vary both the action needed to select a meat-based meal (Treatment 1, which required selecting a meat-based option to opt out, vs. Treatment 2, which required unchecking a pre-checked box for the plant-based option) and the absence or inclusion of an explicit justification of plant-based defaults (Treatments 1 and 2 vs. Treatments 3 and 4; Treatment 3 provided a dietary inclusivity framing while Treatment 4 appealed to sustainability goals). [FLAG] Our intent is to round out the evidence base for the leading choice architecture approach to reducing MAP consumption: not just where, when, and for how long defaults' effects last, but how to design them to work most effectively.
 
 Overall, we found that Treatments 2, 3, and 4 all meaningfully increased uptake of plant-based foods relative to control (+`r fmt_pp(uptake_effect_t2)`, +`r fmt_pp(uptake_effect_t3)`, and +`r fmt_pp(uptake_effect_t4)` percentage points (pp.), respectively) while Treatment 1, the simplest default, did not (+`r fmt_pp(uptake_effect_t1)` pp.). Treatment 2 also engendered the most confusion, with `r fmt_pct(share_t2_misrecalled_meal)` of participants incorrectly recalling the meal they chose at the end of the survey, as well as reactance, with `r fmt_pct(share_t2_dissatisfied_meal)` of participants expressing dissatisfaction with their chosen meal and `r fmt_pct(share_t2_dissatisfied_setup)` expressing dissatisfaction with the meal setup. Reactance on both measures was meaningfully lower in all of the other arms, although Treatments 1 and 4 still increased dissatisfaction with the meal setup relative to control (+`r fmt_pp(setup_dissatisfaction_effect_t1)` and +`r fmt_pp(setup_dissatisfaction_effect_t4)` pp., respectively). Both treatments with framings (3 and 4) outperformed Treatment 1 on increasing plant-based uptake while generating similarly low reactance; Treatments 3 and 4 were both less effective than Treatment 2 at increasing plant-based uptake, but both had meaningfully lower reactance. Between framings, the environmental message was more effective than an inclusivity message, and reactance was not meaningfully different between them.
 
@@ -87,7 +91,7 @@ We had two primary outcomes. The first was whether participants selected the pla
 
 Our secondary outcomes were participants' satisfaction with the available meal choices ("How satisfied were you with the available meal choices?") and with how the choices were presented ("Are you satisfied with the way the event organizers presented the meal choices to you?"), each rated on the same scale as the primary dissatisfaction outcome; whether participants correctly recalled which meal they had chosen ("Which meal did you order?"), which serves as a manipulation check, as well as a measure of whether the default mechanism was clear to participants; and participants' estimates of the percentage of people in the study who chose the same meal they did, on a slider from 0 to 100, as a measure of perceived descriptive norms. A final open-ended question asked, "Is there anything else you'd like to tell us?"
 
-Finally, we collected demographic data, age, gender, highest level of education, state of residence, and whether the participant had any dietary restrictions or allergies (optional, with a text box to specify). Our pre-analysis plan specifies tests for heterogeneous effects by gender, education, and age (above vs. below the median).
+Finally, we collected demographic data: age, gender, highest level of education, state of residence, and whether the participant had any dietary restrictions or allergies (optional, with a text box to specify). Our pre-analysis plan specifies tests for heterogeneous effects by gender, education, and age (above vs. below the median).
 
 ## Analysis
 
@@ -95,13 +99,13 @@ Finally, we collected demographic data, age, gender, highest level of education,
 
 We had two primary hypotheses. Our first addressed plant-based uptake. We predicted at least a 10 pp. increase on that outcome for Treatment 1 (the simplest default), at least a 20 pp. increase for Treatment 2 (the "uncheck the box to select chicken" default), and at least a 30 pp. increase in Treatments 3 and 4 (the defaults accompanied by inclusivity and sustainability messages, respectively). These thresholds were intended to convey our beliefs about relative efficacy across arms.
 
-Our second hypothesis addressed reactance, as measued by the percentage of participants stating they were "extremely dissatisfied" or "somewhat dissatisfied" with their meal. We considered a 10 pp. increase in dissatisfaction to be a meaningful adverse signal for potential partner organizations. We further hypothesized that reactance would be ≤ 20 pp. in Treatments 1, 3, and 4, and ≤ 30 pp. in Treatment 2; we expected Treatment 2 to generate the most reactance.
+Our second hypothesis addressed reactance, as measured by the percentage of participants stating they were "extremely dissatisfied" or "somewhat dissatisfied" with their meal. We considered a 10 pp. increase in dissatisfaction to be a meaningful adverse signal for potential partner organizations. We further hypothesized that reactance would be ≤ 20% in Treatments 1, 3, and 4, and ≤ 30% in Treatment 2; we expected Treatment 2 to generate the most reactance.
 
-We also pre-specified several secondary and exploratory analyses. Our secondary outcomes were dissatisfaction with the available meal choices and with how the choices were presented, coded the same way as our primary reactance outcome; the share of participants who correctly recalled which meal they had chosen; and participants' estimates of the percentage of others who chose the same meal. We registered no predictions about these outcomes. Our exploratory analyses compare the framed defaults against the bare default (Treatments 3 and 4 pooled against Treatment 1 on both primary outcomes, compare every pair of treatment arms, classify participants' dietary identity from their free-text descriptions of dietary restrictions, and test for heterogeneous treatment effects by gender, education, and age.
+We also pre-specified several secondary and exploratory analyses. Our secondary outcomes were dissatisfaction with the available meal choices and with how the choices were presented, coded the same way as our primary reactance outcome; the share of participants who correctly recalled which meal they had chosen; and participants' estimates of the percentage of others who chose the same meal. We registered no predictions about these outcomes. Our exploratory analyses compare the framed defaults against the bare default (Treatments 3 and 4 pooled against Treatment 1 on both primary outcomes), compare every pair of treatment arms, classify participants' dietary identity from their free-text descriptions of dietary restrictions, and test for heterogeneous treatment effects by gender, education, and age.
 
 ### Estimation
 
-We estimate the effect of each treatment arm on our two primary outcomes with an ordinary least squares regression of the outcome on indicators for each treatment arm, with control as the reference category and HC2 robust standard errors [@gomila2021; @estimatr]. All tests are two-sided at \$\\alpha\$ = .01, and we report 99% confidence intervals for all differences between arms. For each arm's dissatisfaction rate, we report 95% Wilson confidence intervals [@wilson1927]. We do not adjust further for multiple comparisons, because each default is a separate design choice that an organization might adopt. If no default had any effect, the probability of at least one false positive across the four tests of our first hypothesis would be about 4%. Where our pre-analysis plan does not address a complication, we follow the standard operating procedures of @lin2016. All analyses were conducted in R version 4.5.2 [@Rlang], using functions drawn primarily from the tidyverse [@wickham2019] and rendered with R Markdown [@xie2018]. Data and code are available at <https://github.com/setgree/GBD-default-optimization>.
+We estimate the effect of each treatment arm on our two primary outcomes with an ordinary least squares regression of the outcome on indicators for each treatment arm, with control as the reference category and HC2 robust standard errors [@gomila2021; @estimatr]. All tests are two-sided at $\alpha$ = .01, and we report 99% confidence intervals for all differences between arms. For each arm's dissatisfaction rate, we report 95% Wilson confidence intervals [@wilson1927]. We do not adjust further for multiple comparisons, because each default is a separate design choice that an organization might adopt. If no default had any effect, the probability of at least one false positive across the four tests of our first hypothesis would be about 4%. Where our pre-analysis plan does not address a complication, we follow the standard operating procedures of @lin2016. All analyses were conducted in R version 4.5.2 [@Rlang], using functions drawn primarily from the tidyverse [@wickham2019] and rendered with R Markdown [@xie2018]. Data and code are available at <https://github.com/setgree/GBD-default-optimization>.
 
 ### Robustness checks
 
@@ -113,13 +117,13 @@ Our sample size reflected both budget considerations and reasonable power for ou
 
 [^1]: Treatment 4 (default + sustainability message) was added midway through planning once we found that we could lower our sample size from 1,000 to 750 per arm and still have adequate power, which gave us room to add an additional arm.
 
-In reality, control-group uptake was `r fmt_pct(control_uptake)` rather than 20%, and we analyzed at least `r n_analyzed_arm_min` participants per arm. Under these conditions, the smallest increase in uptake detectable with with 90% power is `r fmt_pp(realized_mde_90)` pp.
+In reality, control-group uptake was `r fmt_pct(control_uptake)` rather than 20%, and we analyzed at least `r n_analyzed_arm_min` participants per arm. Under these conditions, the smallest increase in uptake detectable with 90% power is `r fmt_pp(realized_mde_90)` pp.
 
 # Results
 
 ## H1: Plant-based uptake
 
-Every default except the simplest increased plant-based uptake. In the control group, `r fmt_pct(uptake$Control$rate)` of participants chose the tofu sandwich. Pre-selecting tofu (Treatment 1) raised this by `r fmt_effect(uptake_effect$T1)`. The pre-checked box (Treatment 2) raised uptake by `r fmt_effect(uptake_effect$T2)`, the inclusivity message (Treatment 3) by `r fmt_effect(uptake_effect$T3)`, and the environmental message (Treatment 4) by `r fmt_effect(uptake_effect$T4)` (Figure 3).
+[FLAG] Every default except the simplest increased plant-based uptake. In the control group, `r fmt_pct(uptake$Control$rate)` of participants chose the tofu sandwich. Pre-selecting tofu (Treatment 1) raised this by `r fmt_effect(uptake_effect$T1)`. The pre-checked box (Treatment 2) raised uptake by `r fmt_effect(uptake_effect$T2)`, the inclusivity message (Treatment 3) by `r fmt_effect(uptake_effect$T3)`, and the environmental message (Treatment 4) by `r fmt_effect(uptake_effect$T4)` (Figure 3).
 
 The arms did not rank as we predicted. We expected pre-selection alone to do least, the pre-checked box more, and the two framed defaults most. Treatment 1 did the least, but the pre-checked box outperformed both framed defaults: by `r fmt_effect(checkbox_vs_inclusivity_uptake)` relative to Treatment 3 and by `r fmt_effect(checkbox_vs_environmental_uptake)` relative to Treatment 4. Treatment 2 exceeded our prediction of 20 pp., while Treatments 3 and 4 fell short of the 30 pp. we predicted for them.
 
@@ -149,23 +153,59 @@ knitr::include_graphics("results/figures/fig-4.png")
 
 Treatment 2 produced the most confusion. When asked which meal they had ordered, `r fmt_pct(1 - recalled_meal$T2$rate)` of participants in Treatment 2 named the wrong one, compared with `r fmt_pct(1 - recalled_meal_other_arms_range[2])` to `r fmt_pct(1 - recalled_meal_other_arms_range[1])` in the other arms. Dissatisfaction with the available meal choices did not vary much by arm (`r fmt_pct(choices_dissatisfaction_range[1])` to `r fmt_pct(choices_dissatisfaction_range[2])`).
 
-Participants who chose tofu in Treatments 2, 3, and 4 believed more of their peers had done the same. Asked what percentage of participants would choose the meal they chose, tofu choosers estimated `r fmt_num(norms_tofu[["Control"]], 0)`% in the control group and `r fmt_num(norms_tofu[["T1"]], 0)`% in Treatment 1, compared with `r fmt_num(norms_tofu_t2_to_t4_range[1], 0)`% to `r fmt_num(norms_tofu_t2_to_t4_range[2], 0)`% in Treatments 2, 3, and 4. Chicken choosers' estimates ranged from `r fmt_num(norms_chicken_range[1], 0)`% to `r fmt_num(norms_chicken_range[2], 0)`% across arms. [SETH: the registered norms analysis regresses the estimate on arm without splitting by meal; because the arms differ in how many chose tofu, that regression mostly reflects the mix of tofu and chicken choosers. The split above is descriptive.]
+Defaults affected both plant-based uptake and perceptions of it (see Table 3). Treatments 2 and 4 raised perceptions of tofu's popularity by `r fmt_pp(perceived_tofu_effect$T2$estimate)` pp. each, and Treatment 4 showed the smallest gap between perceived plant-based uptake and the true percentage. Participants in every arm except Treatment 2 overestimated the percentage of participants who selected the plant-based option, while those in Treatment 2 underestimated it (the difference was statistically significant in every arm except Treatment 4). Participants were asked what percentage of people in the study would select the meal they selected, from which we calculated their perceived share choosing tofu. Because each participant saw only their own arm, we treat that answer as an estimate of how people who saw the same screen would choose, and compare it to the actual share in the participant's arm. Across all arms, participants guessed that `r fmt_pct(perceived_tofu_overall$estimate)` (99% CI [`r fmt_pct(perceived_tofu_overall$conf.low)`, `r fmt_pct(perceived_tofu_overall$conf.high)`]) of participants would choose the tofu sandwich, compared with the `r fmt_pct(uptake_overall)` who did.
+
+```{r table-3}
+source('./scripts-and-functions/perceptions-table.R')  # -> table_3
+# To see these numbers separately for participants who chose tofu and those who chose chicken
+# (perceived tofu share and its gap from the arm's actual share, in percent), run:
+# perceptions |>
+#   group_by(condition) |>
+#   mutate(actual_tofu = mean(chose_veg)) |>
+#   group_by(condition, meal_chosen) |>
+#   summarise(n = n(),
+#             perceived_tofu_share = 100 * mean(perceived_tofu),
+#             perceived_minus_actual = 100 * mean(perceived_tofu - actual_tofu),
+#             .groups = "drop")
+kable(table_3, align = "lcccc",
+      caption = "Table 3. Actual and perceived plant-based uptake by arm. Participants estimated the percentage of people in the study who would select the meal they selected; for participants who chose chicken, the perceived tofu share is 100 minus that estimate. Actual shares have 95% Wilson confidence intervals and perceived shares have 95% confidence intervals. Effects on perception are differences from control, and gaps are the perceived minus the actual share in the same arm, both in percentage points from linear models with HC2 standard errors, with 99% confidence intervals.")
+```
+
+Participants who chose tofu in Treatments 2, 3, and 4 believed more of their peers had done the same. Asked what percentage of participants would choose the meal they chose, tofu choosers estimated `r fmt_num(norms_tofu[["Control"]], 0)`% in the control group and `r fmt_num(norms_tofu[["T1"]], 0)`% in Treatment 1, compared with `r fmt_num(norms_tofu_t2_to_t4_range[1], 0)`% to `r fmt_num(norms_tofu_t2_to_t4_range[2], 0)`% in Treatments 2, 3, and 4. Chicken choosers' estimates ranged from `r fmt_num(norms_chicken_range[1], 0)`% to `r fmt_num(norms_chicken_range[2], 0)`% across arms.
 
 ## Exploratory analyses
 
-Adding a reason to the default increased its effect. Pooling the two framed defaults, Treatments 3 and 4 raised uptake by `r fmt_effect(framed_vs_bare_uptake)` relative to pre-selection alone, with no detectable change in dissatisfaction: `r fmt_effect(framed_vs_bare_dissatisfaction)`. The environmental message outperformed the inclusivity message by `r fmt_effect(environmental_vs_inclusivity_uptake)`, again with no detectable difference in dissatisfaction: `r fmt_effect(environmental_vs_inclusivity_dissatisfaction)`.
+### Framing
 
-The pre-checked box worked better among younger participants. It raised uptake by `r fmt_pp(t2_effect_younger)` pp. among participants younger than the median age of `r median_age` and by `r fmt_pp(t2_effect_older)` pp. among those at or above it (interaction `r fmt_p(age_interaction_t2$p.value)`). The other arms showed the same pattern, but none of those interactions was significant at $\alpha$ = .01. Interactions with gender and education were not significant at that level either, except one estimated from the five participants who self-described their gender.
+Adding a reason to the default increased its effect. [FLAG] Pooling the two framed defaults, Treatments 3 and 4 raised uptake by `r fmt_effect(framed_vs_bare_uptake)` relative to pre-selection alone, with no detectable change in dissatisfaction: `r fmt_effect(framed_vs_bare_dissatisfaction)`. [FLAG] The environmental message outperformed the inclusivity message by `r fmt_effect(environmental_vs_inclusivity_uptake)`, again with no detectable difference in dissatisfaction: `r fmt_effect(environmental_vs_inclusivity_dissatisfaction)`.
+
+### Heterogeneous effects
+
+The pre-checked box (Treatment 2) worked better among younger participants (Table 4). It raised uptake by `r fmt_pp(t2_effect_younger)` pp. among participants younger than the median age of `r median_age` and by `r fmt_pp(t2_effect_older)` pp. among those at or above it. The other three defaults also worked better among younger participants, by `r fmt_pp(-max(age_differences[c("T1", "T3", "T4")]))` to `r fmt_pp(-min(age_differences[c("T1", "T3", "T4")]))` pp. [FLAG] Effects differed little between women and men: in every arm, the two groups' effects were within `r fmt_pp(max(abs(gender_differences)))` pp. of each other. Treatments 1, 3, and 4 worked better among participants with a four-year degree than among those without one, by `r fmt_pp(min(education_differences[c("T1", "T3", "T4")]))` to `r fmt_pp(max(education_differences[c("T1", "T3", "T4")]))` pp., while Treatment 2 worked slightly better among those without one (by `r fmt_pp(-education_differences[["T2"]])` pp.).
+
+```{r table-4}
+source('./scripts-and-functions/heterogeneity-table.R')  # -> table_4
+kable(table_4, align = "lccccc",
+      caption = paste0("Table 4. Effects on plant-based uptake by age, gender, and education. Each cell is an arm's effect relative to control within the subgroup, in percentage points with its 99% confidence interval. Difference rows give the gap between the two subgroups' effects, from a linear probability model interacting arm with the subgroup, with HC2 standard errors. Age is split at the median. The gender rows exclude the ", n_gender_other, " participants who were non-binary, self-described their gender, or declined to answer, and the education rows exclude the ", n_education_declined, " who declined to answer."))
+```
+
+### Dietary identity
 
 Almost everyone who described themselves as vegetarian, vegan, or pescatarian in the dietary-restriction question chose tofu (`r n_meat_avoiders_chose_tofu` of `r n_meat_avoiders`). Because these participants chose tofu regardless of arm, the defaults' effects reflect the choices of participants who eat meat.
 
 ## Robustness checks
 
-Adjusting for age, gender, and education, or restricting the sample to the `r fmt_n(n_attentive)` participants who passed the attention check, changed no estimated effect on uptake by more than `r fmt_pp(uptake_robustness_max_shift)` pp. Among attention-check passers, the highest upper confidence bound on any arm's dissatisfaction rate was `r fmt_pct(dissatisfaction_attentive_max)`.
+Adjusting for age, gender, and education, or restricting the sample to the `r fmt_n(n_attentive)` participants who passed the attention check, changed no estimated effect on uptake by more than `r fmt_pp(uptake_robustness_max_shift)` pp. (Table 5). Among attention-check passers, the highest upper confidence bound on any arm's dissatisfaction rate was `r fmt_pct(dissatisfaction_attentive_max)`.
+
+```{r table-5}
+source('./scripts-and-functions/robustness-table.R')  # -> table_5
+kable(table_5, align = "lcccc",
+      caption = paste0("Table 5. Robustness of the primary results. Each cell is an arm's effect relative to control in percentage points with its 99% confidence interval, from linear probability models with HC2 standard errors. Covariates are age, gender, and education. Attention-check passers: n = ", fmt_n(nrow(df_attentive)), " of ", fmt_n(nrow(df)), "."))
+```
 
 # Discussion
 
-Next up is real world data
+Next up is real world data. A reasonable prior is that these effects will be smaller in the field: nudges that two U.S. nudge units ran at scale had much smaller effects than nudges published in academic journals [@dellavigna2022].
 
 Defaults are not a singular thing
 
@@ -173,6 +213,8 @@ we offer a menu of options for policymakers, depending on their goals.
 
 People in T2 were more confused and therefore likely to be unhappy when they actually get their meal
 
-don't forget that the efect size is likely to be much smaller once it goes out into the field (that nudges in the real world paper I always yap about)
+T2 is weird: the most uptake, the most confusion about what they ordered, the most dissatisfaction, and the only arm that underestimated how many people chose tofu
+
+Sludge: T2's edge over T4 is mostly people who didn't know they had ordered tofu. `r n_t2_tofu_misrecalled` of T2's `r n_t2_tofu_choosers` tofu choosers said they had ordered chicken. Counting only participants who knew they had ordered tofu, uptake was `r fmt_pct(knowing_uptake[["T2"]])` in T2 vs. `r fmt_pct(knowing_uptake[["T4"]])` in T4. A pre-checked box that people don't notice looks like sludge [@sunstein2021]. EU law already restricts pre-ticked boxes (e.g., the Planet49 ruling on cookie consent, 2019 [citation needed]). So T4 gets about the same knowing uptake as T2 without the confusion.
 
 # References
