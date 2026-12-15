@@ -1,9 +1,12 @@
 ---
-title: "Presentation meaningfully affects the efficacy of plant-based defaults: evidence from an online experiment"
+title: "Presentation meaningfully affects the efficacy of plant-based defaults: evidence
+  from an online experiment"
 author: "Seth Ariel Green, Kenjin Chang, Natalia Lawrence and Maya B. Mathur"
 date: "`r Sys.Date()`"
-output: word_document
-bibliography: GBD-defaults.bib
+output:
+  html_document:
+    df_print: paged
+bibliography: "GBD-defaults.bib"
 csl: apa.csl
 link-citations: true
 editor_options:
@@ -24,6 +27,7 @@ source('./scripts-and-functions/functions.R')
 source('./scripts-and-functions/registered-constants.R')
 source('./scripts-and-functions/load-survey-data.R')  # -> df_raw (all responses), df (analytic sample), df_attentive
 source('./scripts-and-functions/manuscript-numbers.R')  # -> every number cited in the prose
+source('./scripts-and-functions/results-estimates.R')  # -> every estimate cited in Results
 ```
 
 **Abstract**
@@ -109,6 +113,44 @@ Our sample size reflected both budget considerations and reasonable power for ou
 In reality, control-group uptake was `r fmt_pct(control_uptake)` rather than 20%, and we analyzed at least `r n_analyzed_arm_min` participants per arm. Under these conditions, the smallest increase in uptake detectable with 80% power is `r fmt_pp(realized_mde)` pp., and with 90% power, `r fmt_pp(realized_mde_90)` pp.
 
 # Results
+
+## H1: Plant-based uptake
+
+Every default except the simplest increased plant-based uptake. In the control group, `r fmt_pct(uptake$Control$rate)` of participants chose the tofu sandwich. Pre-selecting tofu (Treatment 1) raised this by `r fmt_effect(uptake_effect$T1)`. The pre-checked box (Treatment 2) raised uptake by `r fmt_effect(uptake_effect$T2)`, the inclusivity message (Treatment 3) by `r fmt_effect(uptake_effect$T3)`, and the environmental message (Treatment 4) by `r fmt_effect(uptake_effect$T4)` (Figure 3).
+
+The arms did not rank as we predicted. We expected pre-selection alone to do least, the pre-checked box more, and the two framed defaults most. Treatment 1 did the least, but the pre-checked box outperformed both framed defaults: by `r fmt_effect(checkbox_vs_inclusivity_uptake)` relative to Treatment 3 and by `r fmt_effect(checkbox_vs_environmental_uptake)` relative to Treatment 4. Treatment 2 exceeded our prediction of 20 pp., while Treatments 3 and 4 fell short of the 30 pp. we predicted for them.
+
+```{r fig-3, out.width = "100%", fig.cap = "Figure 3. Each default's effect on plant-based uptake (vertical) and on dissatisfaction with how the choices were presented (horizontal), both in percentage points relative to control. Estimates are from linear probability models with HC2 standard errors; bars are 99% confidence intervals."}
+knitr::include_graphics("results/figures/fig-3.png")
+```
+
+## H2: Dissatisfaction with the chosen meal
+
+In the control group, `r fmt_pct(dissatisfaction$Control$rate)` of participants were somewhat or extremely dissatisfied with the meal they chose. Relative to control, dissatisfaction changed by `r fmt_effect(dissatisfaction_effect$T1)` in Treatment 1, `r fmt_effect(dissatisfaction_effect$T2)` in Treatment 2, `r fmt_effect(dissatisfaction_effect$T3)` in Treatment 3, and `r fmt_effect(dissatisfaction_effect$T4)` in Treatment 4 (Figure 4, left panel). Every arm's dissatisfaction rate, and the upper bound of its confidence interval, fell below the 20% we predicted for Treatments 1, 3, and 4 and the 30% we predicted for Treatment 2. Treatment 2's increase over control was also below the 10 pp. we had considered a meaningful adverse signal, with an upper confidence bound of `r fmt_pp(dissatisfaction_effect$T2$ci_high)` pp.
+
+On our secondary measure of reactance, dissatisfaction with how the choices were presented, `r fmt_pct(setup_dissatisfaction$Control$rate)` of the control group were somewhat or extremely dissatisfied. Relative to control, this rose by `r fmt_effect(setup_effect$T1)` in Treatment 1, `r fmt_effect(setup_effect$T2)` in Treatment 2, `r fmt_effect(setup_effect$T3)` in Treatment 3, and `r fmt_effect(setup_effect$T4)` in Treatment 4 (Figure 4, right panel).
+
+```{r fig-4, out.width = "100%", fig.cap = "Figure 4. Share of participants who were somewhat or extremely dissatisfied with the meal they chose (left) and with how the meal choices were presented (right), by arm, with 95% Wilson confidence intervals. The dashed line marks the control group."}
+knitr::include_graphics("results/figures/fig-4.png")
+```
+
+## Secondary outcomes
+
+Treatment 2 also produced the most confusion. When asked which meal they had ordered, `r fmt_pct(1 - recalled_meal$T2$rate)` of participants in Treatment 2 named the wrong one, compared with `r fmt_pct(1 - recalled_meal_other_arms_range[2])` to `r fmt_pct(1 - recalled_meal_other_arms_range[1])` in the other arms. Dissatisfaction with the available meal choices did not vary much by arm (`r fmt_pct(choices_dissatisfaction_range[1])` to `r fmt_pct(choices_dissatisfaction_range[2])`).
+
+Participants who chose tofu in Treatments 2, 3, and 4 believed more of their peers had done the same. Asked what percentage of participants would choose the meal they chose, tofu choosers estimated `r fmt_num(norms_tofu[["Control"]], 0)`% in the control group and `r fmt_num(norms_tofu[["T1"]], 0)`% in Treatment 1, compared with `r fmt_num(norms_tofu_t2_to_t4_range[1], 0)`% to `r fmt_num(norms_tofu_t2_to_t4_range[2], 0)`% in Treatments 2, 3, and 4. Chicken choosers' estimates ranged from `r fmt_num(norms_chicken_range[1], 0)`% to `r fmt_num(norms_chicken_range[2], 0)`% across arms. [SETH: the registered norms analysis regresses the estimate on arm without splitting by meal; because the arms differ in how many chose tofu, that regression mostly reflects the mix of tofu and chicken choosers. The split above is descriptive.]
+
+## Exploratory analyses
+
+Adding a reason to the default increased its effect. Pooling the two framed defaults, Treatments 3 and 4 raised uptake by `r fmt_effect(framed_vs_bare_uptake)` relative to pre-selection alone, with no detectable change in dissatisfaction: `r fmt_effect(framed_vs_bare_dissatisfaction)`. The environmental message outperformed the inclusivity message by `r fmt_effect(environmental_vs_inclusivity_uptake)`, again with no detectable difference in dissatisfaction: `r fmt_effect(environmental_vs_inclusivity_dissatisfaction)`.
+
+The pre-checked box worked better among younger participants. It raised uptake by `r fmt_pp(t2_effect_younger)` pp. among participants younger than the median age of `r median_age` and by `r fmt_pp(t2_effect_older)` pp. among those at or above it (interaction `r fmt_p(age_interaction_t2$p.value)`). The other arms showed the same pattern, but none of those interactions was significant at $\alpha$ = .01. Interactions with gender and education were not significant at that level either, except one estimated from the five participants who self-described their gender.
+
+Almost everyone who described themselves as vegetarian, vegan, or pescatarian in the dietary-restriction question chose tofu (`r n_meat_avoiders_chose_tofu` of `r n_meat_avoiders`). Because these participants chose tofu regardless of arm, the defaults' effects reflect the choices of participants who eat meat.
+
+## Robustness checks
+
+Adjusting for age, gender, and education, or restricting the sample to the `r fmt_n(n_attentive)` participants who passed the attention check, changed no estimated effect on uptake by more than `r fmt_pp(uptake_robustness_max_shift)` pp. Among attention-check passers, the highest upper confidence bound on any arm's dissatisfaction rate was `r fmt_pct(dissatisfaction_attentive_max)`.
 
 # Discussion
 
