@@ -34,7 +34,7 @@ fmt_pct <- function(x, digits = 1) sprintf(paste0("%.", digits, "f%%"), 100 * x)
 
 fmt_pp <- function(x, digits = 1) sprintf(paste0("%.", digits, "f"), 100 * x)
 
-fmt_p <- function(p) ifelse(p < .001, "p < .001", sprintf("p = %.3f", p))
+fmt_p <- function(p) ifelse(p < .001, "p < .001", sub("0\\.", ".", sprintf("p = %.3f", p)))
 
 # A count with a thousands separator, e.g. 3796 -> "3,796"
 fmt_n <- function(x) format(x, big.mark = ",")
@@ -52,16 +52,22 @@ fmt_words <- function(x, capitalize = FALSE) {
   words
 }
 
-# Treatment effect in percentage points with its CI and p, e.g. "12.2 pp (99% CI: [6.3, 18.1]; p < .001)"
+# Treatment effect in percentage points with its CI and p, e.g. "12.2 pp. (99% CI [6.3, 18.1], p < .001)"
 fmt_effect_pp <- function(est, lo, hi, p, level = "99") {
-  sprintf("%s pp (%s%% CI: [%s, %s]; %s)",
+  sprintf("%s pp. (%s%% CI [%s, %s], %s)",
           fmt_pp(est), level, fmt_pp(lo), fmt_pp(hi), fmt_p(p))
 }
 
-# Proportion with Wilson CI, e.g. "19.9% (95% Wilson CI: [17.1%, 22.9%])"
+# The same, from a list with estimate, ci_low, ci_high, p_value (see results-estimates.R)
+fmt_effect <- function(effect) fmt_effect_pp(effect$estimate, effect$ci_low, effect$ci_high, effect$p_value)
+
+# Proportion with Wilson CI, e.g. "19.9% (95% CI [17.1%, 22.9%])"
 fmt_wilson <- function(est, lo, hi) {
-  sprintf("%s (95%% Wilson CI: [%s, %s])", fmt_pct(est), fmt_pct(lo), fmt_pct(hi))
+  sprintf("%s (95%% CI [%s, %s])", fmt_pct(est), fmt_pct(lo), fmt_pct(hi))
 }
+
+# The same, from a list with rate, ci_low, ci_high (see results-estimates.R)
+fmt_rate <- function(rate) fmt_wilson(rate$rate, rate$ci_low, rate$ci_high)
 
 # One-function files (MAP-reduction-meta style)
 source("./scripts-and-functions/sum-lm-robust.R")

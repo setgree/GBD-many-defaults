@@ -16,6 +16,7 @@ find . -maxdepth 1 \( -name "*.docx" -o -name "*.html" \) -exec mv {} results/ \
 Rscript -e "rmarkdown::render('./materials/pre-analysis-plan/GBD-defaults-PAP.Rmd', output_dir = './results', knit_root_dir = getwd(), clean = T)"
 Rscript ./scripts-and-functions/flow-diagram.R  # Figure 1 -> results/figures/fig-1.png
 Rscript ./scripts-and-functions/arm-screens.R   # Figure 2 -> results/figures/fig-2.png
+Rscript ./scripts-and-functions/results-figures.R  # Figures 3 and 4 -> results/figures/fig-3.png, fig-4.png
 Rscript -e "rmarkdown::render('./GBD-defaults.Rmd', output_dir = './results', clean = T)"
 
 # Tidy + sort the bibliography (bibtex-tidy wants the file before the flags)
