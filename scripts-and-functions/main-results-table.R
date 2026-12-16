@@ -18,4 +18,5 @@ outcome_columns <- function(outcome, rate_name, effect_name) {
 table_2 <- outcome_columns("chose_veg", "Chose tofu", "Uptake effect (pp.)") |>
   left_join(select(outcome_columns("dissat_chosen", "Dissatisfied", "Dissatisfaction effect (pp.)"), -n),
             by = "condition") |>
-  rename(Arm = condition)
+  rename(Arm = condition) |>
+  mutate(Arm = sub("^T(\\d)$", "Treatment \\1", Arm))  # "T1" -> "Treatment 1", as in the other tables

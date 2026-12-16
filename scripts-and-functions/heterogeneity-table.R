@@ -13,7 +13,7 @@ arms_wide <- function(rows) {
 
 subgroup_row <- function(moderator_name, level_value, label) {
   rows <- filter(subgroup_effects, moderator == moderator_name, level == level_value)
-  arms_wide(rows) |> mutate(Subgroup = label, n = as.character(rows$n[1]), .before = 1)
+  arms_wide(rows) |> mutate(Subgroup = label, n = fmt_n(rows$n[1]), .before = 1)
 }
 
 difference_row <- function(moderator_name, label) {

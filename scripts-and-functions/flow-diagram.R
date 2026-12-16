@@ -24,8 +24,8 @@ n_randomized     <- nrow(df_raw)
 n_began          <- n_randomized + n_not_randomized
 
 arm_labels <- c(Control = "Control",
-                T1 = "T1: Plant-based\npre-selected",
-                T2 = "T2: Pre-checked\nopt-out box",
+                T1 = "T1: Tofu\npre-selected",
+                T2 = "T2: Pre-checked\nbox",
                 T3 = "T3: Pre-selected +\ninclusivity message",
                 T4 = "T4: Pre-selected +\nenvironmental message")
 

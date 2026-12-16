@@ -48,8 +48,7 @@ effects_vs_control <- function(outcome) {
 
 tradeoff <- inner_join(effects_vs_control("chose_veg"), effects_vs_control("dissat_presentation"),
                        by = "arm", suffix = c("_uptake", "_setup")) |>
-  mutate(label = c(T1 = "T1: Pre-selected", T2 = "T2: Pre-checked box",
-                   T3 = "T3: Inclusivity message", T4 = "T4: Environmental message")[arm],
+  mutate(label = gsub("\n", " ", arm_labels[arm]),  # Figure 4's labels, on one line
          label_vjust = ifelse(arm == "T4", 1.8, -0.8))  # T4's label below, clear of T2's bar
 
 tradeoff_plot <- ggplot(tradeoff, aes(x = 100 * estimate_setup, y = 100 * estimate_uptake)) +

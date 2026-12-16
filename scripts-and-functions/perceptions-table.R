@@ -21,4 +21,5 @@ table_3 <- actual_uptake |>
   left_join(perception_gaps, by = "condition") |>
   mutate(`Effect on perception (pp.)` = ifelse(is.na(`Effect on perception (pp.)`), "(reference)",
                                                `Effect on perception (pp.)`)) |>
-  rename(Arm = condition)
+  rename(Arm = condition) |>
+  mutate(Arm = sub("^T(\\d)$", "Treatment \\1", Arm))  # "T1" -> "Treatment 1", as in the other tables

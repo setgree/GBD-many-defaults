@@ -18,23 +18,23 @@ framed <- function(reason) paste0(
   "instead, please indicate below.")
 
 arms <- list(
-  list(label = "Control: no default",
+  list(label = "Control",
        prompt = ballot,
        options = list(c("radio_off", tofu_full), c("radio_off", chicken_full))),
-  list(label = "T1: Plant-based option pre-selected",
+  list(label = "T1: Tofu pre-selected",
        prompt = ballot,
        options = list(c("radio_on", tofu_full), c("radio_off", chicken_full))),
-  list(label = "T2: Pre-checked opt-out box",
+  list(label = "T2: Pre-checked box",
        prompt = paste0("Lunch will be served at this event (Tofu Bánh Mì: baguette, marinated tofu, pickled ",
                        "daikon, carrots, cucumber, jalapeño, cilantro, sriracha sauce). Please uncheck the box ",
                        "below if you wish to have the Chicken Bánh Mì (baguette, grilled chicken, pickled daikon, ",
                        "carrots, cucumber, jalapeño, cilantro, sriracha sauce) instead."),
        options = list(c("box_on", tofu_full))),
-  list(label = "T3: Pre-selected, with an inclusivity message",
+  list(label = "T3: Pre-selected + inclusivity message",
        prompt = framed(paste("We have found this to be the most inclusive option that meets the most diners'",
                              "needs, including religious groups and people with allergies.")),
        options = list(c("radio_on", "Tofu Bánh Mì"), c("radio_off", "Chicken Bánh Mì"))),
-  list(label = "T4: Pre-selected, with an environmental message",
+  list(label = "T4: Pre-selected + environmental message",
        prompt = framed(paste("We have found this to be the most sustainable option, with significantly lower",
                              "greenhouse gas emissions than meat-based meals.")),
        options = list(c("radio_on", "Tofu Bánh Mì"), c("radio_off", "Chicken Bánh Mì"))))

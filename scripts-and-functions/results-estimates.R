@@ -103,8 +103,8 @@ perceived_tofu_effects_estimates <- perceptions |> sum_lm_robust(perceived_tofu,
 perceived_tofu_effect <- lapply(setNames(treatment_arms, treatment_arms),
                                 \(arm) effect_of(perceived_tofu_effects_estimates, paste0("condition", arm)))
 
-# pooled across arms: mean perceived tofu share (99% CI) and the actual share
-perceived_tofu_overall <- lm_robust(perceived_tofu ~ 1, data = perceptions, se_type = "HC2", alpha = alpha) |> tidy()
+# pooled across arms: mean perceived tofu share (95% CI, like each arm's share in Table 3) and the actual share
+perceived_tofu_overall <- lm_robust(perceived_tofu ~ 1, data = perceptions, se_type = "HC2", alpha = 0.05) |> tidy()
 uptake_overall <- mean(df$chose_veg)
 
 # Exploratory contrasts -------------------------------------------------------------
