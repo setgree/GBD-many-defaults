@@ -21,6 +21,15 @@ n_randomized_per_arm <- unname(randomized_per_arm[1])
 n_not_finished    <- sum(!df_raw$finished)
 n_not_finished_t2 <- sum(!df_raw$finished & df_raw$condition == "T2")
 
+# what non-finishers answered before leaving. A T2 tofu order means the page was
+# submitted with the box checked; a blank T2 box is coded chicken, so T2 "chicken"
+# non-finishers may simply have left on the choice page.
+non_finishers <- filter(df_raw, !finished)
+stopifnot(all(is.na(non_finishers$dissat_chosen)))  # prose says none rated their meal
+n_not_finished_t2_tofu    <- sum(non_finishers$condition == "T2" & non_finishers$chose_veg %in% 1L)
+n_not_finished_other      <- sum(non_finishers$condition != "T2")
+n_not_finished_other_tofu <- sum(non_finishers$condition != "T2" & non_finishers$chose_veg %in% 1L)
+
 n_analyzed            <- nrow(df)
 analyzed_per_arm      <- table(df$condition)
 n_analyzed_arm_min    <- min(analyzed_per_arm)

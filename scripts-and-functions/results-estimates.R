@@ -84,6 +84,9 @@ knowing_uptake <- df |>
   group_by(condition) |>
   summarise(rate = mean(chose_veg == 1 & manip_ok %in% 1), .groups = "drop") |>
   with(setNames(rate, condition))
+knowing_uptake_t4_vs_t2 <- df |>
+  mutate(knowing_tofu = as.integer(chose_veg == 1 & manip_ok %in% 1)) |>
+  (\(d) arm_contrast("knowing_tofu", "T2", "T4", data = d))()
 
 setup_effects_estimates <- df |> sum_lm_robust(dissat_presentation, condition, dgts = 10)
 setup_effect <- lapply(setNames(treatment_arms, treatment_arms),
@@ -200,6 +203,19 @@ n_meat_avoiders_chose_tofu <- sum(meat_avoiders$chose_veg)
 # choices were presented, and perceived tofu share
 environmental_vs_inclusivity_setup     <- arm_contrast("dissat_presentation", "T3", "T4")
 environmental_vs_inclusivity_perceived <- arm_contrast("perceived_tofu", "T3", "T4", data = perceptions)
+
+# participants guess that their own meal is popular, so an arm with more tofu choosers
+# has a higher mean perceived tofu share even without any change in beliefs.
+# Perceived tofu share by meal chosen, Treatments 3 and 4 pooled. Within each meal, T4 - T3
+# was +2.6 pp. (99% CI [-2.7, 8.0]) among tofu choosers and +1.0 pp. (99% CI [-1.3, 3.2])
+# among chicken choosers; these are descriptive, since meal choice is itself affected by arm.
+# To reproduce: arm_contrast("perceived_tofu", "T3", "T4",
+#   data = filter(perceptions, meal_chosen == "Tofu"))  # or "Chicken"
+perceived_tofu_by_meal_t3_t4 <- perceptions |>
+  filter(condition %in% c("T3", "T4")) |>
+  group_by(meal_chosen) |>
+  summarise(rate = mean(perceived_tofu), .groups = "drop") |>
+  with(setNames(rate, meal_chosen))
 
 # Treatment 4 had more vegetarians, vegans, and pescatarians than Treatment 3; the
 # T4 - T3 uptake gap with all of them dropped
