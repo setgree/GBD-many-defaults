@@ -27,7 +27,7 @@ arm_labels <- c(Control = "Control",
                 T1 = "T1: Tofu\npre-selected",
                 T2 = "T2: Pre-checked\nbox",
                 T3 = "T3: Pre-selected +\ninclusivity message",
-                T4 = "T4: Pre-selected +\nenvironmental message")
+                T4 = "T4: Pre-selected +\nsustainability message")
 
 arm_counts <- df_raw |>
   group_by(condition) |>

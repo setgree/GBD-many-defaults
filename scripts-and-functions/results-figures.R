@@ -23,7 +23,7 @@ arm_labels <- c(Control = "Control",
                 T1 = "T1: Tofu pre-selected",
                 T2 = "T2: Pre-checked box",
                 T3 = "T3: Pre-selected +\ninclusivity message",
-                T4 = "T4: Pre-selected +\nenvironmental message")
+                T4 = "T4: Pre-selected +\nsustainability message")
 
 figure_theme <- theme_minimal(base_size = 11) +
   theme(panel.grid.major.y = element_blank(),

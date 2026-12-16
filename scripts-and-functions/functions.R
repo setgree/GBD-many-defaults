@@ -79,3 +79,21 @@ source("./scripts-and-functions/sum-lm-robust.R")
 source("./scripts-and-functions/arm-proportions.R")
 source("./scripts-and-functions/classify-diet.R")
 source("./scripts-and-functions/balance-p-value.R")
+
+# kable's pipe tables give each column a share of the page in proportion to its longest
+# cell, and the Word file fixes those widths, so short columns (Arm, n) get too little
+# room and break mid-word ("Treatm ent 1"). This caps each column's share at `cap`
+# characters, never below its longest word, plus `pad` for cell padding; long cells
+# such as "12.65% [10.46, 15.22]" then wrap at a space instead.
+fit_columns <- function(k, cap = 14, pad = 2) {
+  sep <- grep("^\\|(:?-+:?\\|)+$", k)[1]
+  rows <- k[c(sep - 1, seq(sep + 1, length(k)))]
+  cells <- lapply(strsplit(rows[startsWith(rows, "|")], "|", fixed = TRUE), \(x) trimws(x[-1]))
+  longest_word <- sapply(seq_along(cells[[1]]), \(j)
+    max(c(0, nchar(unlist(strsplit(sapply(cells, `[`, j), "\\s+"))))))
+  segments <- strsplit(k[sep], "|", fixed = TRUE)[[1]][-1]
+  widths <- pmax(longest_word, pmin(nchar(gsub(":", "", segments)), cap)) + pad
+  k[sep] <- paste0("|", paste0(ifelse(startsWith(segments, ":"), ":", ""), strrep("-", widths),
+                               ifelse(endsWith(segments, ":"), ":", ""), collapse = "|"), "|")
+  k
+}

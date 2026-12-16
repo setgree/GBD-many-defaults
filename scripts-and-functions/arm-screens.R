@@ -34,7 +34,7 @@ arms <- list(
        prompt = framed(paste("We have found this to be the most inclusive option that meets the most diners'",
                              "needs, including religious groups and people with allergies.")),
        options = list(c("radio_on", "Tofu Bánh Mì"), c("radio_off", "Chicken Bánh Mì"))),
-  list(label = "T4: Pre-selected + environmental message",
+  list(label = "T4: Pre-selected + sustainability message",
        prompt = framed(paste("We have found this to be the most sustainable option, with significantly lower",
                              "greenhouse gas emissions than meat-based meals.")),
        options = list(c("radio_on", "Tofu Bánh Mì"), c("radio_off", "Chicken Bánh Mì"))))
