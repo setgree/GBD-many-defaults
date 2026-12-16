@@ -16,3 +16,7 @@ Run `./run.sh` from the repository root. It draws the figures and renders the pa
 - `materials/survey-materials/`, the Qualtrics survey files
 - `scripts-and-functions/`, code for loading the data, estimating effects, and making the tables and figures
 - `results/figures/`, the paper's figures
+
+## License
+
+Code is released under the MIT License (`LICENSE`). Data are released under CC BY 4.0 (`data/LICENSE`).
