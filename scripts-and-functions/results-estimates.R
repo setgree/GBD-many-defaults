@@ -220,3 +220,6 @@ framed_vs_unframed <- lapply(
     effect_of("framed"))
 t1_vs_framed_max_gap <- max(sapply(list(dissatisfaction, setup_dissatisfaction, recalled_meal), \(rates)
   abs(rates$T1$rate - mean(c(rates$T3$rate, rates$T4$rate)))))
+
+# Treatment 2's upper 99% bound on the dissatisfaction increase among attention-check passers
+dissatisfaction_t2_ci_high_attentive <- effect_of(dissatisfaction_effects_attentive, "conditionT2")$ci_high

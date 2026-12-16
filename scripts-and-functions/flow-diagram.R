@@ -54,7 +54,8 @@ boxes <- bind_rows(
   tibble(x = 5, y = 7.4, w = 3.2, h = 0.8,
          label = paste0("Randomized\nn = ", fmt_n(n_randomized))),
   tibble(x = arm_counts$x, y = 5.6, w = box_width, h = 1.1, label = arm_counts$arm_text),
-  tibble(x = arm_counts$x, y = 3.9, w = box_width, h = 0.8, label = arm_counts$lost_text),
+  # non-finishers branch off to the side of the arm -> analyzed arrow
+  tibble(x = arm_counts$x + 0.37, y = 3.9, w = 1.0, h = 0.7, label = arm_counts$lost_text),
   tibble(x = arm_counts$x, y = 2.1, w = box_width, h = 1.4, label = arm_counts$analyzed_text))
 
 arrow_style <- arrow(length = unit(0.08, "inches"), type = "closed")
@@ -68,10 +69,10 @@ flow_plot <- ggplot() +
   annotate("segment", x = 1, xend = 9, y = 6.6, yend = 6.6) +
   annotate("segment", x = arm_counts$x, xend = arm_counts$x, y = 6.6, yend = 6.15,
            arrow = arrow_style) +
-  # arm -> did not finish -> analyzed
-  annotate("segment", x = arm_counts$x, xend = arm_counts$x, y = 5.05, yend = 4.3,
+  # arm -> analyzed, with a branch to the did-not-finish box
+  annotate("segment", x = arm_counts$x - 0.55, xend = arm_counts$x - 0.55, y = 5.05, yend = 2.8,
            arrow = arrow_style) +
-  annotate("segment", x = arm_counts$x, xend = arm_counts$x, y = 3.5, yend = 2.8,
+  annotate("segment", x = arm_counts$x - 0.55, xend = arm_counts$x - 0.13, y = 3.9, yend = 3.9,
            arrow = arrow_style) +
   geom_rect(data = boxes, aes(xmin = x - w / 2, xmax = x + w / 2, ymin = y - h / 2, ymax = y + h / 2),
             fill = "white", colour = "black", linewidth = 0.4) +
