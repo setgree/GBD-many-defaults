@@ -206,19 +206,17 @@ kable(table_5, align = "lcccc",
 ```
 
 # Discussion
+In general, we consider our results preliminary until they are repeated in real-world settings, which we aim to do in a follow-up study. We think it is reasonable to assume that a real-world follow will show smaller results, as often happens when nudge interventions are deployed in broad settings [@dellavigna2022]. Nevertheless, we think there are interesting lessons to be drawn from the data we furnish.
 
-Next up is real world data. A reasonable prior is that these effects will be smaller in the field: nudges that two U.S. nudge units ran at scale had much smaller effects than nudges published in academic journals [@dellavigna2022].
+First and most broadly, we show that defaults are not a singular intervention, and variance of salient features can meaningfully affect both uptake and reactance. In some settings, it may make sense to solely prioritize maximizing uptake or minimizing reactance; in others, it may not be feasible to accompany a default with an appealing message. In most settings, however, we encoruage policymakers to consider both uptake and satisfaction as desirable outcomes that can be pursued in tandem with a thoughtful design.
 
-Defaults are not a singular thing
+We found some of our results surprising. We expected the simplest default (Treatment 1) to also meaningfully affect plant-based uptake, in line with prior studies [@zhang2024; @boronowsky2022], but it did not. We also predicted that Treatment 2 would endgender the most reactance, but on our primary measure of dissatisfactoin, it did not; however, on our secondary reactance measure (satisfaction with the meal setup), we noticed a meaningful uptick in participants' displeasure. Moreover, we note that in a real-world setting, some of the  `r n_t2_tofu_misrecalled` of T2's `r n_t2_tofu_choosers` who said said they had ordered chicken may have been genuinely confused about what they ordered rather than simply not paying attention. If this pattern replicates in a real-world setting, we predict that customer dissatisfaction will be a more urgent problem to address once customers receive an order they did not want. We caution advocates to bear this in mind when selecting strategies that may confuse customers.
 
-we offer a menu of options for policymakers, depending on their goals.
+When comparing defaults that mainly work through automatic mechanisms (Treatment 1 and Treatment 2) to those that also activate conscious processes (Treatment 3 and Treatment 4), we find...
 
-People in T2 were more confused and therefore likely to be unhappy when they actually get their meal
+When comparing Treatments 3 and 4...
 
-T2 is weird: the most uptake, the most confusion about what they ordered, the most dissatisfaction, and the only arm that underestimated how many people chose tofu
 
-Sludge: T2's edge over T4 is mostly people who didn't know they had ordered tofu. `r n_t2_tofu_misrecalled` of T2's `r n_t2_tofu_choosers` tofu choosers said they had ordered chicken. Counting only participants who knew they had ordered tofu, uptake was `r fmt_pct(knowing_uptake[["T2"]])` in T2 vs. `r fmt_pct(knowing_uptake[["T4"]])` in T4. A pre-checked box that people don't notice looks like sludge [@sunstein2021]. EU law already restricts pre-ticked boxes (e.g., the Planet49 ruling on cookie consent, 2019 [citation needed]). So T4 gets about the same knowing uptake as T2 without the confusion.
 
-[TO DISCUSS: environmental vs. inclusivity message. See Framing under Exploratory analyses.]
 
 # References
