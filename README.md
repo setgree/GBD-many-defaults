@@ -1,14 +1,18 @@
-# GBD default optimization
+# Presentation meaningfully affects the efficacy of plant-based defaults: evidence from an online experiment
 
-Five-arm online experiment testing plant-based food defaults at catered events: a control menu, a pre-selected plant-based option, a pre-checked opt-out checkbox, and pre-selected options with inclusivity or environmental framings. Co-primary outcomes are plant-based uptake (against pre-registered minimum effects) and dissatisfaction (against pre-registered ceilings).
+Seth Ariel Green, Kenjin Chang, Natalia Lawrence, and Maya B. Mathur
 
-**Authors:** Seth Ariel Green & Maya Mathur (Quantitative Sciences Unit, Stanford University), Kenjin Chang (Greener by Default), Natalia Lawrence (University of Exeter)
+Data and code for a pre-registered, five-arm online experiment with 3,756 U.S. adults recruited on Prolific. Participants chose between a tofu and a chicken sandwich for a hypothetical catered lunch. The control group saw both options with neither selected; the four treatments made tofu the default by pre-selecting it, by pre-checking a box for it, or by pre-selecting it alongside an inclusivity or a sustainability message. The primary outcomes are plant-based uptake and dissatisfaction with the chosen meal. The study is registered on the AEA RCT Registry (AEARCTR-0019102).
 
-- `GBD-defaults.Rmd` — the paper, running on the main-study data
-- `materials/pre-analysis-plan/GBD-defaults-PAP.Rmd` — the pre-analysis plan, including power analyses, running on simulated data
-- `data/` — codebook, the de-identified main-study data (collected November 2026), and the simulated dataset; raw exports with Prolific IDs stay in `data/private/`, which is not committed
-- `materials/survey-materials/` — the Qualtrics survey file
-- `scripts-and-functions/` — de-identification, data loading, simulation, and shared helpers
-- `results/` — knitted documents and figures
+## Reproducing the results
 
-Run `./run.sh` to rebuild everything from source.
+Run `./run.sh` from the repository root. It draws the figures and renders the paper and the pre-analysis plan to `results/`. The analyses use R 4.5.2 and the packages loaded in `scripts-and-functions/libraries.R`.
+
+## Contents
+
+- `GBD-defaults.Rmd`, the paper
+- `materials/pre-analysis-plan/GBD-defaults-PAP.Rmd`, the pre-analysis plan, including power analyses run on simulated data
+- `data/`, the de-identified survey data, Prolific's demographic export for the same participants, counts of people who left before random assignment, the simulated dataset, and the codebook (`GBD_defaults_codebook.md`)
+- `materials/survey-materials/`, the Qualtrics survey files
+- `scripts-and-functions/`, code for loading the data, estimating effects, and making the tables and figures
+- `results/figures/`, the paper's figures
