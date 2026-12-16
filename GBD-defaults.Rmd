@@ -1,5 +1,5 @@
 ---
-title: "Many defaults: design and framing of plant-based defaults meaningfully affects
+title: "Many defaults: design and framing of plant-based defaults meaningfully affect
   uptake and satisfaction"
 author:
   - "Seth Ariel Green^a^, Kenjin Chang^b^, Natalia Lawrence^c^ and Maya B. Mathur^a^"

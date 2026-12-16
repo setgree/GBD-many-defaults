@@ -1,4 +1,4 @@
-# Many defaults: design and framing of plant-based defaults meaningfully affects uptake and satisfaction
+# Many defaults: design and framing of plant-based defaults meaningfully affect uptake and satisfaction
 
 Seth Ariel Green, Kenjin Chang, Natalia Lawrence, and Maya B. Mathur
 
