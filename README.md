@@ -1,4 +1,4 @@
-# Presentation meaningfully affects the efficacy of plant-based defaults: evidence from an online experiment
+# Many defaults: design and framing of plant-based defaults meaningfully affects uptake and satisfaction
 
 Seth Ariel Green, Kenjin Chang, Natalia Lawrence, and Maya B. Mathur
 
