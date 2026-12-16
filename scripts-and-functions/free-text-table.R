@@ -37,7 +37,7 @@ free_text_themes <- list(
 confusion_exclusions <- "attn check|extremely dissatisfied"
 
 free_text_coded <- df |>
-  transmute(condition,
+  transmute(condition, chose_veg,
             comment = tolower(trimws(coalesce(free_text, ""))),
             wrote = comment != "")
 for (theme in names(free_text_themes)) {
@@ -77,3 +77,7 @@ ft_pressure_framed <- ft_pressure_t3 + ft_pressure_t4
 ft_pressure_total  <- theme_count("Pressure, guilt, or objection to the message")
 ft_default_max     <- max(free_text_share$`Mentioned the default or pre-selection`)
 ft_guessed_total   <- theme_count("Guessed the study's purpose")
+ft_guessed_chicken <- with(free_text_coded, sum(`Guessed the study's purpose` & chose_veg == 0L))
+# Treatment 2 participants who chose tofu and said they saw only one option
+ft_t2_one_option   <- with(free_text_coded, sum(condition == "T2" & chose_veg == 1L &
+  grepl("only saw one|only one option|appeared to be only one|wasn.t another option", comment)))
