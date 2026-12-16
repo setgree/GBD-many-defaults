@@ -1,6 +1,6 @@
 ---
-title: "Presentation meaningfully affects the efficacy of plant-based defaults: evidence
-  from an online experiment"
+title: "Many defaults: design and framing of plant-based defaults meaningfully affects
+  uptake and satisfaction"
 author:
   - "Seth Ariel Green^a^, Kenjin Chang^b^, Natalia Lawrence^c^ and Maya B. Mathur^a^"
   - "^a^ Quantitative Sciences Unit, Stanford University, USA"
