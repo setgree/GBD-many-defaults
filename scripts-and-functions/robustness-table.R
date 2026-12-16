@@ -1,7 +1,7 @@
-#' Table 5: robustness of both primary hypotheses. Each row is one specification, each
+#' Table 6: robustness of both primary hypotheses. Each row is one specification, each
 #' cell an arm's effect relative to control with its 99% confidence interval.
 #' Expects df and df_attentive (load-survey-data.R) and effect_cell (functions.R).
-#' Output: `table_5`, a data frame ready for knitr::kable().
+#' Output: `table_6`, a data frame ready for knitr::kable().
 
 treatment_effects <- function(data, outcome, covariates = NULL) {
   rhs <- paste(c("condition", covariates), collapse = " + ")
@@ -25,7 +25,7 @@ robustness_rows <- function(outcome) {
   }) |> bind_rows()
 }
 
-table_5 <- bind_rows(
+table_6 <- bind_rows(
   tibble(Specification = "H1: Plant-based uptake"),
   robustness_rows("chose_veg"),
   tibble(Specification = "H2: Dissatisfaction with the chosen meal"),

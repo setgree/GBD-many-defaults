@@ -33,6 +33,7 @@ source('./scripts-and-functions/registered-constants.R')
 source('./scripts-and-functions/load-survey-data.R')  # -> df_raw (all responses), df (analytic sample), df_attentive
 source('./scripts-and-functions/manuscript-numbers.R')  # -> every number cited in the prose
 source('./scripts-and-functions/results-estimates.R')  # -> every estimate cited in Results
+source('./scripts-and-functions/free-text-table.R')  # -> table_5 and the open-ended comment counts
 ```
 
 **Abstract**
@@ -205,14 +206,25 @@ kable(table_4, align = "lccccc",
 
 Almost everyone who described themselves as vegetarian, vegan, or pescatarian in the dietary-restriction question chose tofu (`r n_meat_avoiders_chose_tofu` of `r n_meat_avoiders`). Because these participants chose tofu regardless of arm, the defaults' effects come almost entirely from participants who did not describe themselves this way.
 
-## Robustness checks
+### Open-ended comments
 
-Adjusting for age, gender, and education, or restricting the sample to the `r fmt_n(n_attentive)` participants who passed the attention check, changed no estimated effect on uptake by more than `r fmt_pp(uptake_robustness_max_shift)` pp. or on dissatisfaction by more than `r fmt_pp(dissatisfaction_robustness_max_shift)` pp. (Table 5). Among attention-check passers, the highest upper confidence bound on any arm's dissatisfaction rate was `r fmt_pct(dissatisfaction_attentive_max)`.
+We did not pre-register an analysis of the final open-ended question ("Is there anything else you'd like to tell us?"), but the answers help interpret our results. Between `r fmt_pct(ft_wrote_min)` and `r fmt_pct(ft_wrote_max)` of participants in each arm left a comment. We coded each comment for five themes by keyword search (Table 5). These counts are lower bounds, since a comment that expressed a theme in other words was not counted.
+
+Complaints about the menu itself, such as the lack of variety or the spiciness of both sandwiches, were the most common theme, and they were about as frequent in every arm (`r fmt_pct(ft_menu_min)` to `r fmt_pct(ft_menu_max)`). Comments about confusion or the checkbox came almost entirely from Treatment 2 (`r ft_confusion_t2` of `r ft_confusion_total`), consistent with that arm's higher rate of misremembering which meal participants ordered. Comments describing pressure, guilt, or objections to the message came mostly from the framed defaults (`r ft_pressure_framed` of `r ft_pressure_total`), and more often in Treatment 4 than in Treatment 3 (`r ft_pressure_t4` vs. `r ft_pressure_t3`), though these counts are small. Few participants mentioned the default itself (at most `r fmt_pct(ft_default_max)` in any arm), and `r fmt_words(ft_guessed_total)` guessed what the study was testing.
 
 ```{r table-5}
-source('./scripts-and-functions/robustness-table.R')  # -> table_5
-kable(table_5, align = "lcccc",
-      caption = paste0("Table 5. Robustness of the primary results. Each cell is an arm's effect relative to control in percentage points with its 99% confidence interval, from linear probability models with HC2 standard errors. Covariates are age, gender, and education. The attention-check rows use the ", fmt_n(nrow(df_attentive)), " of ", fmt_n(nrow(df)), " participants who passed.")) |> fit_columns()
+kable(table_5, align = "lccccc",
+      caption = "Table 5. Themes in answers to the final open-ended question, by arm. Each cell is the number of participants whose comment mentioned the theme, with the percentage of the arm. Themes were coded by keyword search. We read every match and tightened the search until no false matches remained, except for menu complaints, where about one in ten matches is false. Comments that expressed a theme in other words were not counted.") |> fit_columns()
+```
+
+## Robustness checks
+
+Adjusting for age, gender, and education, or restricting the sample to the `r fmt_n(n_attentive)` participants who passed the attention check, changed no estimated effect on uptake by more than `r fmt_pp(uptake_robustness_max_shift)` pp. or on dissatisfaction by more than `r fmt_pp(dissatisfaction_robustness_max_shift)` pp. (Table 6). Among attention-check passers, the highest upper confidence bound on any arm's dissatisfaction rate was `r fmt_pct(dissatisfaction_attentive_max)`.
+
+```{r table-6}
+source('./scripts-and-functions/robustness-table.R')  # -> table_6
+kable(table_6, align = "lcccc",
+      caption = paste0("Table 6. Robustness of the primary results. Each cell is an arm's effect relative to control in percentage points with its 99% confidence interval, from linear probability models with HC2 standard errors. Covariates are age, gender, and education. The attention-check rows use the ", fmt_n(nrow(df_attentive)), " of ", fmt_n(nrow(df)), " participants who passed.")) |> fit_columns()
 ```
 
 # Discussion
