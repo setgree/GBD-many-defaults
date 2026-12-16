@@ -193,3 +193,30 @@ diet_categories <- df |> mutate(diet_category = classify_diet(diet_text))
 meat_avoiders <- filter(diet_categories, diet_category %in% c("Vegetarian", "Vegan", "Pescatarian"))
 n_meat_avoiders <- nrow(meat_avoiders)
 n_meat_avoiders_chose_tofu <- sum(meat_avoiders$chose_veg)
+
+# Discussion ------------------------------------------------------------------------
+
+# Treatment 4 vs. Treatment 3 beyond the primary outcomes: dissatisfaction with how the
+# choices were presented, and perceived tofu share
+environmental_vs_inclusivity_setup     <- arm_contrast("dissat_presentation", "T3", "T4")
+environmental_vs_inclusivity_perceived <- arm_contrast("perceived_tofu", "T3", "T4", data = perceptions)
+
+# Treatment 4 had more vegetarians, vegans, and pescatarians than Treatment 3; the
+# T4 - T3 uptake gap with all of them dropped
+meat_avoiders_by_arm <- table(meat_avoiders$condition)
+meat_eaters <- filter(diet_categories, !diet_category %in% c("Vegetarian", "Vegan", "Pescatarian"))
+environmental_vs_inclusivity_uptake_meat_eaters <- arm_contrast("chose_veg", "T3", "T4", data = meat_eaters)
+
+# framed defaults (Treatments 3 and 4) vs. Treatments 1 and 2, pooled. The gaps in
+# dissatisfaction and recall come from Treatment 2: t1_vs_framed_max_gap is the largest
+# gap between Treatment 1 and the framed defaults' average on those three measures.
+framed_vs_unframed_data <- df |>
+  filter(condition %in% treatment_arms) |>
+  mutate(framed = as.integer(condition %in% c("T3", "T4")))
+framed_vs_unframed <- lapply(
+  c(uptake = "chose_veg", dissatisfaction = "dissat_chosen", setup = "dissat_presentation", recall = "manip_ok"),
+  \(outcome) framed_vs_unframed_data |>
+    sum_lm_robust(!!rlang::sym(outcome), framed, dgts = 10) |>
+    effect_of("framed"))
+t1_vs_framed_max_gap <- max(sapply(list(dissatisfaction, setup_dissatisfaction, recalled_meal), \(rates)
+  abs(rates$T1$rate - mean(c(rates$T3$rate, rates$T4$rate)))))
