@@ -224,6 +224,6 @@ Overall, we consider our results promising and hope to see future studies test a
 
 # Generative AI statement
 
-The authors used Claude Opus 5.5 and Claude Fable 5.2 in planning and designing the paper, ensuring computational reproducibility, and some editing tasks. The authors take full responsibility for the text and results.
+The authors used Claude Opus 5.5 and Claude Fable 5.2 in planning and designing the paper, ensuring computational reproducibility, and some editing tasks, and refine.ink to review an early draft. The authors take full responsibility for the text and results.
 
 # References
