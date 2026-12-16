@@ -58,6 +58,17 @@ dissatisfaction_effect <- lapply(setNames(treatment_arms, treatment_arms),
 
 dissatisfaction_attentive_max <- max((df_attentive |> arm_proportions(dissat_chosen))$ci_high)
 
+# robustness: covariate-adjusted, and attention-check passers only (as for uptake above)
+dissatisfaction_effects_adjusted <- df |>
+  sum_lm_robust(dissat_chosen, condition + age + gender + education_num, dgts = 10) |>
+  filter(grepl("^condition", term))
+dissatisfaction_effects_attentive <- df_attentive |>
+  sum_lm_robust(dissat_chosen, condition, dgts = 10) |>
+  filter(grepl("^condition", term))
+dissatisfaction_robustness_max_shift <- max(abs(c(
+  dissatisfaction_effects_adjusted$estimate - dissatisfaction_effects_estimates$estimate[-1],
+  dissatisfaction_effects_attentive$estimate - dissatisfaction_effects_estimates$estimate[-1])))
+
 # Secondary outcomes ----------------------------------------------------------------
 
 setup_dissatisfaction  <- lapply(setNames(arms, arms), \(arm) arm_rate("dissat_presentation", arm))
