@@ -22,7 +22,7 @@ Here we elucidate eight themes that were consistent across free-text responses, 
 
 # Data and coding
 
-The last question of our survey asked participants, "Is there anything else you'd like to tell us?" `r fmt_n(n_wrote)` of `r fmt_n(n_total)` participants (`r fmt_pct(n_wrote / n_total, 0)`) wrote something, between `r fmt_pct(min(wrote_share$share), 0)` and `r fmt_pct(max(wrote_share$share), 0)` per arm. `r fmt_n(n_stock)` of these comments were a stock phrase such as "no," "n/a," or "nothing to add," and another `r n_nothing_other` said nothing in other words ("Not that I can think of"). The remaining `r fmt_n(n_said)` comments are the subject of this supplement.
+The last question of our survey asked participants, "Is there anything else you'd like to tell us?" Of the `r fmt_n(n_total)` participants, `r fmt_n(n_wrote)` (`r fmt_pct(n_wrote / n_total, 0)`) wrote something, between `r fmt_pct(min(wrote_share$share), 0)` and `r fmt_pct(max(wrote_share$share), 0)` per arm. Of these comments, `r fmt_n(n_stock)` were a stock phrase such as "no," "n/a," or "nothing to add," and another `r n_nothing_other` said nothing in other words ("Not that I can think of"). The remaining `r fmt_n(n_said)` comments are the subject of this supplement.
 
 Each was read and coded by Claude Opus 5.5 for what it said, using the categories in Table S1. A comment could receive several codes. The codes describe what participants said rather than why they said it. We did not pre-register any analysis of these comments, and we report counts without statistical tests. Participants chose whether to write, so the counts describe commenters rather than the full sample.
 
@@ -35,7 +35,7 @@ kable(table_s1, align = "lcccccc",
 
 # Theme 1. Many participants were dissatisfied with the food
 
-`r fmt_n(n_food_complaint)` of the `r fmt_n(n_said)` participants who wrote something beyond "no" complained about the food, most often that they wanted more or different options, that it was too spicy, or that they did not like the menu at all (Table S1).
+Of the `r fmt_n(n_said)` participants who wrote something beyond "no," `r fmt_n(n_food_complaint)` complained about the food, most often that they wanted more or different options, that it was too spicy, or that they did not like the menu at all (Table S1).
 
 - "There should have been a third option." [Control, chicken]
 - "Too limited of a selection." [Control, tofu]
@@ -57,7 +57,7 @@ kable(table_s1, align = "lcccccc",
 
 # Theme 2. The pre-checked box confused people
 
-`r t2_format` of the `r t2_said` Treatment 2 participants who wrote something commented on the checkbox, said they had ended up with the wrong meal, or objected to tofu being the default. Several asked to see both options at once:
+Of the `r t2_said` Treatment 2 participants who wrote something, `r t2_format` commented on the checkbox, said they had ended up with the wrong meal, or objected to tofu being the default. Several asked to see both options at once:
 
 - "I'd prefer two check boxes and you check the one you want." [T2, chicken]
 - "I would have preferred if there were two check boxes, instead of unchecking to select the other meal." [T2, chicken]
@@ -103,7 +103,7 @@ Disapproving:
 
 # Theme 5. The messages drew both approval and pushback
 
-The two messages drew similar numbers of approving comments (`r msg("message_approval", "T3")` in Treatment 3 and `r msg("message_approval", "T4")` in Treatment 4) and of comments saying the participant felt pushed or guilted toward tofu (`r msg("felt_steered", "T3")` and `r msg("felt_steered", "T4")`). Objections to the message itself came almost entirely from Treatment 4 (`r msg("message_objection", "T4")` vs. `r msg("message_objection", "T3")`).
+The two messages drew similar numbers of approving comments (`r fmt_count(msg("message_approval", "T3"))` in Treatment 3 and `r fmt_count(msg("message_approval", "T4"))` in Treatment 4) and of comments saying the participant felt pushed or guilted toward tofu (`r fmt_count(msg("felt_steered", "T3"))` and `r fmt_count(msg("felt_steered", "T4"))`). Objections to the message itself came almost entirely from Treatment 4 (`r fmt_count(msg("message_objection", "T4"))` vs. `r fmt_count(msg("message_objection", "T3"))`).
 
 Approval of the inclusivity message focused on accommodation ("I appreciated that the organizers considered different dietary needs and provided an inclusive meal option." [T3, tofu]). One participant who chose tofu questioned it ("Not sure how appropriate it is to cater to such a small population who have religious or dietary restrictions." [T3, tofu]), and another, who chose chicken, felt it as pressure ("It sounds like they're almost guilting me into getting the tofu to be more inclusive." [T3, chicken]).
 
@@ -149,9 +149,9 @@ Both meals differed only in the protein. One participant who chose tofu apprecia
 - "Please include allergen information for meals." [Control, chicken]
 - "It would be better if they indicated that the sauces come as a side." [T1, chicken]
 
-Another `r code_total("liked_descriptions")` praised the ingredient lists.
+Another `r fmt_count(code_total("liked_descriptions"))` participants praised the ingredient lists.
 
-# Other examples
+# Other remarks
 
 `r fmt_words(code_total("free_meal"), capitalize = TRUE)` participants said the meal being free, or being fed at all, made them content or shaped their choice. Some said they would not complain about a free meal ("If I'm not buying, I'm not complaining." [T1, chicken]; "It's free so I work with what they give and try not to complain unless it's going to cause an allergic reaction" [Control, tofu]). Free food also cut the other way. One participant liked tofu but wrote that "if I don't have to pay I'm choosing chicken" [Control, chicken], while another saw a free meal as a chance "to try something totally different" [T2, tofu].
 

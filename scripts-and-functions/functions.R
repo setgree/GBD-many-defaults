@@ -52,6 +52,9 @@ fmt_words <- function(x, capitalize = FALSE) {
   words
 }
 
+# A count mid-sentence, APA style: zero through nine as words, 10 and above as numerals
+fmt_count <- function(x) if (x < 10) fmt_words(x) else fmt_n(x)
+
 # Treatment effect in percentage points with its CI and p, e.g. "12.2 pp. (99% CI [6.3, 18.1], p < .001)"
 fmt_effect_pp <- function(est, lo, hi, p, level = "99") {
   sprintf("%s pp. (%s%% CI [%s, %s], %s)",
