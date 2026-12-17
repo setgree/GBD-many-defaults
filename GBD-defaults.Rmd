@@ -256,6 +256,6 @@ Overall, we consider our results preliminary but promising, and hope to see futu
 
 # Generative AI statement
 
-The authors used Claude Opus 5.5 and Claude Fable 5.2 in planning and designing the paper, ensuring computational reproducibility, and some editing tasks, and to code and read the free text comments, and <https://www.refine.ink/> to review an early draft. The authors take full responsibility for the text and results.
+The authors used Claude Opus 5.5 and Claude Fable 5.2 in planning and designing the paper, ensuring computational reproducibility, some editing tasks, and to code and read the free text comments. We used <https://www.refine.ink/> to review an early draft. The authors take full responsibility for the text and results.
 
 # References
