@@ -34,7 +34,7 @@ table_4 <- bind_rows(
                   "Difference (older minus younger)"),
   moderator_block("Gender", "male", c("Women", "Men"), "Difference (men minus women)"),
   moderator_block("Education", "four_year_degree",
-                  c("Less than a four-year degree", "Four-year degree or higher"),
+                  c("Less than a 4-year degree", "Four-year degree or higher"),
                   "Difference (degree minus no degree)")) |>
   mutate(across(everything(), \(x) coalesce(x, ""))) |>
   rename(`Treatment 1` = T1, `Treatment 2` = T2, `Treatment 3` = T3, `Treatment 4` = T4)
