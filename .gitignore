@@ -2,6 +2,9 @@ references/
 materials/*
 !materials/pre-analysis-plan/
 !materials/survey-materials/
+!materials/free-text-coding/
+materials/free-text-coding/batch-*.txt
+materials/free-text-coding/audit-*.txt
 .DS_Store
 *.pdf
 *.html
