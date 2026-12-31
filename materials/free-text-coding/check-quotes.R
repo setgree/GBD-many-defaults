@@ -4,6 +4,7 @@
 #' participant's comment contains it. It also stops if an [ARM, meal] tag has no parsable
 #' quote before it, or if a response ID appears anywhere in the text.
 #' Quote marks and runs of spaces are normalized; a "..." in a quote matches any gap.
+#' A quote may open with a bracketed letter whose case was changed ("[d]idn't" for "Didn't").
 #' Expects `coded` (supplement-numbers.R). Returns the table of quoted comments.
 
 normalize_text <- function(x) {
@@ -14,6 +15,8 @@ normalize_text <- function(x) {
 # TRUE if the pieces of a quote (split on "...") appear in order in a comment
 contains_quote <- function(comment, quote) {
   comment <- normalize_text(comment)
+  # "[d]idn't": restore the capital the participant wrote
+  quote <- sub("^\\[([a-z])\\]", "\\U\\1", quote, perl = TRUE)
   pieces <- trimws(strsplit(normalize_text(quote), "...", fixed = TRUE)[[1]])
   pieces <- pieces[pieces != ""]
   pos <- 1

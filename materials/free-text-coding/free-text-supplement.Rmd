@@ -21,11 +21,11 @@ Here we elucidate eight themes that were consistent across free-text responses, 
 
 # Data and coding
 
-The last question of our survey asked participants, "Is there anything else you'd like to tell us?" Of the `r fmt_n(n_total)` participants, `r fmt_n(n_wrote)` (`r fmt_pct(n_wrote / n_total, 0)`) wrote something, between `r fmt_pct(min(wrote_share$share), 0)` and `r fmt_pct(max(wrote_share$share), 0)` per arm. Of these comments, `r fmt_n(n_stock)` were a stock phrase such as "no," "n/a," or "nothing to add," and another `r n_nothing_other` said nothing in other words ("Not that I can think of"). The remaining `r fmt_n(n_said)` comments are the subject of this supplement.
+The last question of our survey asked participants, "Is there anything else you'd like to tell us?" `r fmt_pct(n_wrote / n_total, 0)` of participants (`r fmt_n(n_wrote)` of `r fmt_n(n_total)`) wrote something, between `r fmt_pct(min(wrote_share$share), 0)` and `r fmt_pct(max(wrote_share$share), 0)` per arm. Half of those (`r fmt_n(n_stock)` of `r fmt_n(n_wrote)`) were a stock phrase, e.g., "no," "n/a," or "nothing to add," while another `r n_nothing_other` said nothing in other words ("Not that I can think of"). The remaining `r fmt_n(n_said)` comments are the subject of this supplement.
 
-Each was read and coded by Claude Opus 5.5 for what it said, using the categories in Table S1. A comment could receive several codes. The codes describe what participants said rather than why they said it. We did not pre-register any analysis of these comments, and we report counts without statistical tests. Participants chose whether to write, so the counts describe commenters rather than the full sample.
+Each comment was read and coded by Claude Opus 5.5 for its content using the categories in Table S1, which Claude also generated. A comment could receive several codes. We did not pre-register these categories or analyses, and we report counts without statistical tests. Counts describe commenters rather than the full sample.
 
-Quotes are verbatim, including spelling. Each is followed by the participant's arm (T1 to T4 for Treatments 1 to 4) and the meal they chose. Table S2 gives the full text of every comment we quote. The codebook, the coded comments, and the code that produces every number in this supplement are at <https://github.com/setgree/GBD-many-defaults>.
+Quotes are verbatim, including spelling. Each is followed by the participant's arm (T1 to T4 for Treatments 1 to 4) and the meal they chose. Table S2 gives the full text of every comment we quote. All materials to reproduce these analyses are available at <https://github.com/setgree/GBD-many-defaults>.
 
 ```{r table-s1}
 kable(table_s1, align = "lcccccc",
@@ -34,7 +34,7 @@ kable(table_s1, align = "lcccccc",
 
 # Theme 1. Many participants were dissatisfied with the food
 
-Of the `r fmt_n(n_said)` participants who wrote something beyond "no," `r fmt_n(n_food_complaint)` complained about the food, most often that they wanted more or different options, that it was too spicy, or that they did not like the menu at all (Table S1).
+`r fmt_n(n_food_complaint)` commenters complained about the food, most often that they wanted more or different options, that it was too spicy, or that they did not like the menu at all (Table S1).
 
 - "There should have been a third option." [Control, chicken]
 - "Too limited of a selection." [Control, tofu]
@@ -56,7 +56,7 @@ Of the `r fmt_n(n_said)` participants who wrote something beyond "no," `r fmt_n(
 
 # Theme 2. The pre-checked box confused people
 
-Of the `r t2_said` Treatment 2 participants who wrote something beyond "no," `r t2_format` commented on the checkbox, said they had ended up with the wrong meal, or objected to tofu being the default. Several asked to see both options at once:
+`r t2_format` Treatment 2 participants commented on the checkbox, said that they had ended up with the wrong meal, or objected to tofu being the default. Several asked to see both options at once:
 
 - "I'd prefer two check boxes and you check the one you want." [T2, chicken]
 - "I would have preferred if there were two check boxes, instead of unchecking to select the other meal." [T2, chicken]
@@ -67,7 +67,7 @@ Others described rereading the instructions ("It took a few extra seconds to thi
 
 # Theme 3. Participants read the default as a message from the organizers
 
-Outside Treatment 2, `r n_default_or_pushed_outside_t2` participants commented on tofu being pre-selected or said they felt pushed toward it. Some took it as a sign of what the organizers wanted:
+In Treatments 1, 3, and 4, `r n_default_or_pushed_outside_t2` participants commented on tofu being pre-selected or said they felt pushed toward it. Some took it as a sign of what the organizers wanted:
 
 - "It made me feel like they were trying to get me to eat the tofu." [T1, chicken]
 - "Seemed like they wanted me to choose the tofu since it was already selected." [T3, chicken]
@@ -79,7 +79,7 @@ Others found it unusual but did not mind, and a few welcomed it:
 - "It was different having the main option being the minority. Not bad, a nice change. ... I feel like the catering company would be a kind, open-minded company." [T3, chicken]
 - "I would be happy to see meal options presented as you've done, with the vegetarian option serving as the default." [T3, tofu]
 
-`r fmt_words(n_moved, capitalize = TRUE)` participants said the presentation moved them toward tofu. Two are quoted in the main text: one for whom "selecting the Chicken Bahn Mi felt like making a special request, or an exception" [T2, tofu], and one who "leaned toward the tofu because I thought it would be less trouble" [T3, tofu]. The other two wrote:
+`r fmt_words(n_moved, capitalize = TRUE)` participants said the presentation moved them toward tofu. One mentioned "selecting the Chicken Bahn Mi felt like making a special request, or an exception" [T2, tofu], while another "leaned toward the tofu because I thought it would be less trouble" [T3, tofu] (both of these are quoted in the main text). Two others wrote:
 
 - "I chose it because I felt compelled to essentially follow what seemed to be the preferred choice. I was interested so I decided to give it a try. Overall I probably would have chosen chicken otherwise." [T4, tofu]
 - "I like tofu, but I thought it was interesting how it felt easier to select when presented as the default rather than a 'vegetarian alternative.'" [T2, tofu]
@@ -98,11 +98,15 @@ Disapproving:
 
 - "Default options too often fail the consumer" [T2, chicken]
 - "Feels dissimilar than usual where the meat option is treated as the default" [T2, chicken]
+- "It seemed a little odd that the standard default option was the vegan option." [T2, chicken]
+- "I would have rather they put the chicken option as available from the start instead of default you to the tofu option" [T2, chicken]
+- "If there are two choices, present each choices as equal alternative, not a default choice I have to opt out of." [T2, chicken]
+- "I would rather have actively chosen one meal over the other than have had to uncheck a box for a default choice." [T2, chicken]
 - "I am curious why the default was set to tofu; would it not have been preferable to present two choices as alternatives up front?" [T3, chicken]
 
 # Theme 5. The messages drew both approval and pushback
 
-The two messages drew similar numbers of approving comments (`r fmt_count(msg("message_approval", "T3"))` in Treatment 3 and `r fmt_count(msg("message_approval", "T4"))` in Treatment 4) and of comments saying the participant felt pushed or guilted toward tofu (`r fmt_count(msg("felt_steered", "T3"))` and `r fmt_count(msg("felt_steered", "T4"))`). Objections to the message itself came almost entirely from Treatment 4 (`r fmt_count(msg("message_objection", "T4"))` vs. `r fmt_count(msg("message_objection", "T3"))`).
+The two frames drew similar numbers of both approving comments (`r fmt_count(msg("message_approval", "T3"))` in Treatment 3 and `r fmt_count(msg("message_approval", "T4"))` in Treatment 4) and comments saying the participant felt pushed or guilted toward tofu (`r fmt_count(msg("felt_steered", "T3"))` and `r fmt_count(msg("felt_steered", "T4"))`). Objections to the message itself came almost entirely from Treatment 4 (`r fmt_count(msg("message_objection", "T4"))` vs. `r fmt_count(msg("message_objection", "T3"))`).
 
 Approval of the inclusivity message focused on accommodation ("I appreciated that the organizers considered different dietary needs and provided an inclusive meal option." [T3, tofu]). One participant who chose tofu questioned it ("Not sure how appropriate it is to cater to such a small population who have religious or dietary restrictions." [T3, tofu]), and another, who chose chicken, felt it as pressure ("It sounds like they're almost guilting me into getting the tofu to be more inclusive." [T3, chicken]).
 
@@ -118,11 +122,11 @@ Objections to the sustainability message were often political:
 - "While I would like to be more sustainable, tofu just tastes so bad to me I can't justify ever buying it." [T4, chicken]
 - "While I wish it had been the sustainable choice, in my mind, it was still doing what I could by choosing something that I would eat." [T4, chicken]
 
-One Treatment 4 participant took the message as news ("Didn't realize Tofu and the like had anything to do with green emissions" [T4, chicken]). Another accepted and resented it at once ("Sometimes it takes a gentle prod to remind me that my food choices have environmental consequences. That doesn't diminish the fact that I feel resentful about subtle manipulation." [T4, tofu]). A third thought the organizers had not gone far enough ("It's strange to be concerned about environmental harm but also offer a chicken meal anyway." [T4, tofu]).
+One Treatment 4 participant "[d]idn't realize Tofu and the like had anything to do with green emissions" [T4, chicken]. Another accepted and resented it at once ("Sometimes it takes a gentle prod to remind me that my food choices have environmental consequences. That doesn't diminish the fact that I feel resentful about subtle manipulation." [T4, tofu]). A third said that "[i]t's strange to be concerned about environmental harm but also offer a chicken meal anyway." [T4, tofu].
 
 # Theme 6. Chicken choosers talked about tofu more than meat
 
-Of the `r chicken_said` participants who chose chicken and wrote something beyond "no," `r chicken_tofu_neg` said they disliked tofu, distrusted it, or had never tried it, compared with `r chicken_meat` who expressed a general preference for meat.
+Of the `r chicken_said` participants who chose chicken and left a substantive comment, `r chicken_tofu_neg` said they disliked tofu, distrusted it, or had never tried it, compared with `r chicken_meat` who expressed a general preference for meat.
 
 - "I have never had tofu so I will always go with what I know." [T1, chicken]
 - "Tofu is a texture thing for me." [T3, chicken]
@@ -137,7 +141,7 @@ Some preferred a different plant-based dish, or tofu in a different dish:
 
 # Theme 7. The two meals were the same sandwich
 
-Both meals differed only in the protein. One participant who chose tofu appreciated this ("So often, vegetarians at catered events are presented with a salad or 'light fare' option not a delicious and satisfying entree like a tofu bahn mi sandwich!" [Control, tofu]), as did one who chose chicken ("I like how there's a plant based option that's not very far off than the meat option." [Control, chicken]). Others pointed out that anyone who disliked a shared ingredient had no alternative ("offering two different proteins on the exact same sandwich is a great way to ensure at least one person won't be able to eat anything at all." [T4, chicken]; "anyone who has concerns about spice or who doesn't like cilantro has little option" [T3, tofu]).
+One tofu-choosing participant liked that the two meals were the same except for the protein ("So often, vegetarians at catered events are presented with a salad or 'light fare' option not a delicious and satisfying entree like a tofu bahn mi sandwich!" [Control, tofu]), as did one who chose chicken ("I like how there's a plant based option that's not very far off than the meat option." [Control, chicken]). Others pointed out that anyone who disliked a shared ingredient had no alternative ("offering two different proteins on the exact same sandwich is a great way to ensure at least one person won't be able to eat anything at all." [T4, chicken]; "anyone who has concerns about spice or who doesn't like cilantro has little option" [T3, tofu]).
 
 # Theme 8. Participants wanted to know more about the food
 
@@ -146,6 +150,10 @@ Both meals differed only in the protein. One participant who chose tofu apprecia
 - "A picture would make it easier to imagine tasting the meal" [Control, chicken]
 - "It might be helpful if the level of spice of the dish were included" [Control, chicken]
 - "Please include allergen information for meals." [Control, chicken]
+- "I just didnt choose the tofu because it didnt say HOW the tofu was cooked or even if it was... was it steamed? stir fried? crispy fried?" [Control, chicken]
+- "I love tofu, but ONLY when it is cooked and cooked well. This was marinated tofu. Marinated in what?" [T4, chicken]
+- "I wish I could have asked about the tofu marinade because that might have garlic/onion in it." [T2, tofu]
+- "Hopefully they'd be able to remove the cilantro from the bahn mi, I'm highly allergic" [T3, chicken]
 - "It would be better if they indicated that the sauces come as a side." [T1, chicken]
 
 Another `r fmt_count(code_total("liked_descriptions"))` participants praised the ingredient lists.
