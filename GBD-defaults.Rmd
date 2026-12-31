@@ -72,7 +72,7 @@ We registered our hypotheses, outcomes, and analysis plan on the AEA RCT Registr
 
 Participants were a nationally representative sample of U.S. adults recruited on Prolific [@prolific2026] in mid-November 2026 and paid \$0.70 each for a survey that the consent form said would take 1 to 2 minutes. Of the `r fmt_n(n_began)` people who began the survey, `r n_not_randomized` did not reach random assignment (`r n_left_before_randomization` left early and `r fmt_words(n_declined_consent)` declined consent), so `r fmt_n(n_randomized)` were randomized, `r n_randomized_per_arm` to each arm. `r fmt_words(n_not_finished, capitalize = TRUE)` randomized participants did not finish, `r n_not_finished_t2` of them in Treatment 2. None of them rated their meal; `r n_not_finished_t2_tofu` of the `r n_not_finished_t2` in Treatment 2 left after a tofu order was recorded, compared with `r n_not_finished_other_tofu` of the `r n_not_finished_other` in the other arms. Our analytic sample is the `r fmt_n(n_analyzed)` who consented and finished (`r n_analyzed_arm_min` to `r n_analyzed_arm_max` per arm; Figure 1). Following our amended pre-analysis plan, the `r n_failed_attention` participants who failed an attention check are included in the primary analyses; we analyze the `r fmt_n(n_attentive)` who passed that check in a robustness check.
 
-Participants' mean age was `r fmt_num(age_mean)` years (SD = `r fmt_num(age_sd)`). Of participants, `r fmt_pct(share_female)` identified as female, `r fmt_pct(share_male)` as male, and `r fmt_pct(share_gender_other)` as non-binary, self-described their gender, or declined to answer; `r fmt_pct(share_four_year_degree)` held a 4-year college degree or higher. Of those who answered the optional question about dietary restrictions or allergies, `r fmt_pct(share_diet_restriction)` reported one. Arms were balanced on age, gender, and education (Table 1). More participants in Treatment 4 reported a dietary restriction (`r fmt_pct(share_diet_restriction_t4)`, versus `r fmt_pct(share_diet_restriction_other_min)` to `r fmt_pct(share_diet_restriction_other_max)` in the other arms; p = `r fmt_p_value(p_diet_restriction_balance)`).
+Participants' mean age was `r fmt_num(age_mean)` years (SD = `r fmt_num(age_sd)`). Of participants, `r fmt_pct(share_female)` identified as female and `r fmt_pct(share_male)` as male, while `r fmt_pct(share_gender_other)` identified as non-binary, self-described their gender, or declined to answer; `r fmt_pct(share_four_year_degree)` held a 4-year college degree or higher. Of those who answered the optional question about dietary restrictions or allergies, `r fmt_pct(share_diet_restriction)` reported one. Arms were balanced on age, gender, and education (Table 1). More participants in Treatment 4 reported a dietary restriction (`r fmt_pct(share_diet_restriction_t4)`, versus `r fmt_pct(share_diet_restriction_other_min)` to `r fmt_pct(share_diet_restriction_other_max)` in the other arms; p = `r fmt_p_value(p_diet_restriction_balance)`).
 
 ```{r fig-1, out.width = "100%", fig.cap = "Figure 1. Participant flow. Analyzed participants consented and finished the survey. Participants who failed the attention check are included in the primary analyses and excluded in a robustness check."}
 knitr::include_graphics("results/figures/fig-1.png")
@@ -140,7 +140,7 @@ In reality, control-group uptake was `r fmt_pct(control_uptake)` rather than 20%
 
 Treatments 2, 3, and 4 meaningfully increased plant-based uptake, while Treatment 1 did not. In the control group, `r fmt_pct(uptake$Control$rate)` of participants chose the tofu sandwich. Pre-selecting tofu (Treatment 1) raised this by `r fmt_effect(uptake_effect$T1)`. The pre-checked box (Treatment 2) raised uptake by `r fmt_effect(uptake_effect$T2)`, the inclusivity message (Treatment 3) by `r fmt_effect(uptake_effect$T3)`, and the sustainability message (Treatment 4) by `r fmt_effect(uptake_effect$T4)` (Figure 3). See Table 2 for full results, including the total fractions in each arm choosing plant-based options.
 
-The arms did not rank as we predicted. We expected pre-selection alone to do least, the pre-checked box more, and the two framed defaults most. Treatment 1 did the least, but the pre-checked box outperformed both framed defaults, by `r fmt_effect(checkbox_vs_inclusivity_uptake)` relative to Treatment 3 and by `r fmt_effect(checkbox_vs_environmental_uptake)` relative to Treatment 4. Treatment 2 exceeded our prediction of 20 pp., while Treatments 3 and 4 fell short of the 30 pp. we predicted for them.
+Treatments ranked differently than predicted. We expected pre-selection alone to be least effective, the pre-checked box more, and the two framed defaults most. Treatment 1 did the least, but the pre-checked box outperformed both framed defaults, by `r fmt_effect(checkbox_vs_inclusivity_uptake)` relative to Treatment 3 and by `r fmt_effect(checkbox_vs_environmental_uptake)` relative to Treatment 4. Treatment 2 exceeded our prediction of 20 pp., while Treatments 3 and 4 fell short of our 30 pp. prediction for them.
 
 ```{r fig-3, out.width = "100%", fig.cap = "Figure 3. Each default's effect on plant-based uptake (vertical) and on dissatisfaction with how the choices were presented (horizontal), both in percentage points relative to control. Estimates are from linear probability models with HC2 standard errors; bars are 99% confidence intervals."}
 knitr::include_graphics("results/figures/fig-3.png")
@@ -148,7 +148,7 @@ knitr::include_graphics("results/figures/fig-3.png")
 
 ## H2: Dissatisfaction with the chosen meal
 
-In the control group, `r fmt_pct(dissatisfaction$Control$rate)` of participants were somewhat or extremely dissatisfied with the meal they chose. Relative to control, dissatisfaction changed by `r fmt_effect(dissatisfaction_effect$T1)` in Treatment 1, `r fmt_effect(dissatisfaction_effect$T2)` in Treatment 2, `r fmt_effect(dissatisfaction_effect$T3)` in Treatment 3, and `r fmt_effect(dissatisfaction_effect$T4)` in Treatment 4 (Figure 4, left panel). Every arm's dissatisfaction rate, and the upper bound of its confidence interval, fell below the 20% we predicted for Treatments 1, 3, and 4 and the 30% we predicted for Treatment 2. Treatment 2's increase over control was also below the 10 pp. we had considered a meaningful adverse signal, with an upper confidence bound of `r fmt_pp(dissatisfaction_effect$T2$ci_high)` pp.; among attention-check passers, the upper bound was `r fmt_pp(dissatisfaction_t2_ci_high_attentive)` pp.
+In the control group, `r fmt_pct(dissatisfaction$Control$rate)` of participants were somewhat or extremely dissatisfied with the meal they chose. Relative to control, dissatisfaction changed by `r fmt_effect(dissatisfaction_effect$T1)` in Treatment 1, `r fmt_effect(dissatisfaction_effect$T2)` in Treatment 2, `r fmt_effect(dissatisfaction_effect$T3)` in Treatment 3, and `r fmt_effect(dissatisfaction_effect$T4)` in Treatment 4 (Figure 4, left panel). Each arm's dissatisfaction rate, and the upper bound of its confidence interval, fell below its predicted interval (20% for Treatments 1, 3, and 4 and 30% for Treatment 2). Treatment 2's increase over control was also below the 10 pp. we had considered a meaningful adverse signal, with an upper confidence bound of `r fmt_pp(dissatisfaction_effect$T2$ci_high)` pp.; among attention-check passers, the upper bound was `r fmt_pp(dissatisfaction_t2_ci_high_attentive)` pp.
 
 On our secondary dissatisfaction measure (dissatisfaction with how the choices were presented), `r fmt_pct(setup_dissatisfaction$Control$rate)` of the control group were somewhat or extremely dissatisfied. Relative to control, this rose by `r fmt_effect(setup_effect$T1)` in Treatment 1, `r fmt_effect(setup_effect$T2)` in Treatment 2, `r fmt_effect(setup_effect$T3)` in Treatment 3, and `r fmt_effect(setup_effect$T4)` in Treatment 4 (Figure 4, right panel).
 
@@ -168,7 +168,7 @@ knitr::include_graphics("results/figures/fig-4.png")
 
 ### Confusion
 
-Treatment 2 produced the most confusion. When asked which meal they had ordered, `r fmt_pct(1 - recalled_meal$T2$rate)` of participants in Treatment 2 named the wrong one, compared with `r fmt_pct(1 - recalled_meal_other_arms_range[2])` to `r fmt_pct(1 - recalled_meal_other_arms_range[1])` in the other arms. Dissatisfaction with the available meal choices did not vary much by arm (`r fmt_pct(choices_dissatisfaction_range[1])` to `r fmt_pct(choices_dissatisfaction_range[2])`).
+Treatment 2 produced the most confusion. When asked which meal they had ordered, `r fmt_pct(1 - recalled_meal$T2$rate)` of participants in Treatment 2 named the wrong one, compared to `r fmt_pct(1 - recalled_meal_other_arms_range[2])` to `r fmt_pct(1 - recalled_meal_other_arms_range[1])` in the other arms. Dissatisfaction with the available meal choices varied little between arms (`r fmt_pct(choices_dissatisfaction_range[1])` to `r fmt_pct(choices_dissatisfaction_range[2])`).
 
 ### Perceptions of plant-based uptake
 
@@ -190,7 +190,7 @@ kable(table_3, align = "lcccc",
       caption = "Table 3. Actual and perceived plant-based uptake by arm. Participants estimated the percentage of people in the study who would select the meal they selected; for participants who chose chicken, the perceived tofu share is 100 minus that estimate. Actual shares have 95% Wilson confidence intervals and perceived shares have 95% confidence intervals. Effects on perception are differences from control, and gaps are the perceived minus the actual share in the same arm, both in percentage points from linear models with HC2 standard errors, with 99% confidence intervals.") |> fit_columns()
 ```
 
-Participants who chose tofu in Treatments 2, 3, and 4 believed more of their peers had done the same. Asked what percentage of participants would choose the meal they chose, tofu choosers estimated `r fmt_num(norms_tofu[["Control"]], 0)`% in the control group and `r fmt_num(norms_tofu[["T1"]], 0)`% in Treatment 1, compared with `r fmt_num(norms_tofu_t2_to_t4_range[1], 0)`% to `r fmt_num(norms_tofu_t2_to_t4_range[2], 0)`% in Treatments 2, 3, and 4. Chicken choosers' estimates of the fraction of people choosing chicken ranged from `r fmt_num(norms_chicken_range[1], 0)`% to `r fmt_num(norms_chicken_range[2], 0)`% across arms.
+Participants who chose tofu in Treatments 2, 3, and 4 overestimated the proportion of their peers who did the same. Asked what percentage of participants would choose the meal they chose, tofu choosers estimated `r fmt_num(norms_tofu[["Control"]], 0)`% in the control group and `r fmt_num(norms_tofu[["T1"]], 0)`% in Treatment 1, compared with `r fmt_num(norms_tofu_t2_to_t4_range[1], 0)`% to `r fmt_num(norms_tofu_t2_to_t4_range[2], 0)`% in Treatments 2, 3, and 4. Chicken choosers' estimates of the fraction of people choosing chicken ranged from `r fmt_num(norms_chicken_range[1], 0)`% to `r fmt_num(norms_chicken_range[2], 0)`% across arms.
 
 ## Exploratory analyses
 
@@ -210,7 +210,7 @@ kable(table_4, align = "lccccc",
 
 ### Dietary identity
 
-Almost everyone who described themselves as vegetarian, vegan, or pescatarian in the dietary-restriction question chose tofu (`r n_meat_avoiders_chose_tofu` of `r n_meat_avoiders`). Because these participants chose tofu regardless of arm, the defaults' effects come almost entirely from participants who did not describe themselves this way.
+`r n_meat_avoiders_chose_tofu` of `r n_meat_avoiders` people who described themselves as vegetarian, vegan, or pescatarian in the dietary-restriction question chose tofu. Because these participants chose tofu regardless of arm, the defaults' effects come almost entirely from participants who self-identified as eating meat.
 
 ### Free-text responses
 
@@ -227,7 +227,7 @@ Participants were not blind to the study's topic; the consent form described it 
 
 ## Robustness checks
 
-Adjusting for age, gender, and education, or restricting the sample to the `r fmt_n(n_attentive)` participants who passed the attention check, changed no estimated effect on uptake by more than `r fmt_pp(uptake_robustness_max_shift)` pp. or on dissatisfaction by more than `r fmt_pp(dissatisfaction_robustness_max_shift)` pp. (Table 6). Among attention-check passers, the highest upper confidence bound on any arm's dissatisfaction rate was `r fmt_pct(dissatisfaction_attentive_max)`.
+Adjusting for age, gender, and education, or restricting the sample to the `r fmt_n(n_attentive)` participants who passed the attention check, changed no estimated effect on uptake by more than `r fmt_pp(uptake_robustness_max_shift)` pp. or on dissatisfaction by more than `r fmt_pp(dissatisfaction_robustness_max_shift)` pp. (Table 6). Among people who passed the attention check, the highest upper confidence bound on any arm's dissatisfaction rate was `r fmt_pct(dissatisfaction_attentive_max)`.
 
 ```{r table-6}
 source('./scripts-and-functions/robustness-table.R')  # -> table_6
@@ -262,6 +262,6 @@ We thank Ilana Braverman and Taylor Flores of Greener by Default for advice on o
 
 # Generative AI statement
 
-The authors used Claude Sonnet 4.6, Opus 5.5, Opus 5.6, and Fable 5.2 in planning and designing the paper, ensuring computational reproducibility, some editing tasks, and to code and read the free-text comments. We used <https://www.refine.ink/> to review an early draft. The authors take full responsibility for the text and results.
+The authors used Claude Sonnet 4.6, Opus 5.5, Opus 5.6, and Fable 5.2 in planning and designing the paper, ensuring computational reproducibility, some editing tasks, and coding and reading the free-text comments. We used <https://www.refine.ink/> to review an early draft. The authors take full responsibility for the text and results.
 
 # References

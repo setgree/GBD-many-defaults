@@ -1,6 +1,5 @@
 ---
 title: "Supplementary material: what participants told us"
-subtitle: "For: Many defaults: design and framing of plant-based defaults meaningfully affect uptake and satisfaction"
 output:
   word_document: default
 ---
