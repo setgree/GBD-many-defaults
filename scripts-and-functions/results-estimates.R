@@ -237,5 +237,6 @@ framed_vs_unframed <- lapply(
 t1_vs_framed_max_gap <- max(sapply(list(dissatisfaction, setup_dissatisfaction, recalled_meal), \(rates)
   abs(rates$T1$rate - mean(c(rates$T3$rate, rates$T4$rate)))))
 
-# Treatment 2's upper 99% bound on the dissatisfaction increase among attention-check passers
+# Treatment 2's upper 99% bound on the dissatisfaction increase among attention-check passers.
+# Not cited in the prose. It is 10.1 pp., just over the 10 pp. signal (9.9 pp. in the full sample); Table 6 reports it.
 dissatisfaction_t2_ci_high_attentive <- effect_of(dissatisfaction_effects_attentive, "conditionT2")$ci_high
