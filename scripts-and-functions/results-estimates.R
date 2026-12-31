@@ -80,6 +80,12 @@ recalled_meal          <- lapply(setNames(arms, arms), \(arm) arm_rate("manip_ok
 t2_tofu_choosers <- filter(df, condition == "T2", chose_veg == 1)
 n_t2_tofu_choosers <- nrow(t2_tofu_choosers)
 n_t2_tofu_misrecalled <- sum(t2_tofu_choosers$manip_ok == 0, na.rm = TRUE)
+# share of each arm's tofu choosers who said they had ordered chicken
+tofu_misrecalled_share <- df |>
+  filter(chose_veg == 1) |>
+  group_by(condition) |>
+  summarise(rate = mean(manip_ok %in% 0), .groups = "drop") |>
+  with(setNames(rate, condition))
 knowing_uptake <- df |>
   group_by(condition) |>
   summarise(rate = mean(chose_veg == 1 & manip_ok %in% 1), .groups = "drop") |>
