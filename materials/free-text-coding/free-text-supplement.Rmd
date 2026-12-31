@@ -23,13 +23,15 @@ Here we elucidate eight themes that were consistent across free-text responses, 
 
 The last question of our survey asked participants, "Is there anything else you'd like to tell us?" `r fmt_pct(n_wrote / n_total, 0)` of participants (`r fmt_n(n_wrote)` of `r fmt_n(n_total)`) wrote something, between `r fmt_pct(min(wrote_share$share), 0)` and `r fmt_pct(max(wrote_share$share), 0)` per arm. Half of those (`r fmt_n(n_stock)` of `r fmt_n(n_wrote)`) were a stock phrase, e.g., "no," "n/a," or "nothing to add," while another `r n_nothing_other` said nothing in other words ("Not that I can think of"). The remaining `r fmt_n(n_said)` comments are the subject of this supplement.
 
-Each comment was read and coded by Claude Opus 5.5 for its content using the categories in Table S1, which Claude also generated. A comment could receive several codes. We did not pre-register these categories or analyses, and we report counts without statistical tests. Counts describe commenters rather than the full sample.
+Each comment was read and coded by Claude Opus 5.5 for its content using the categories in Table S1, which Claude also generated. A comment could receive several codes. We did not pre-register these categories and we report counts and illustrative examples rather than quantitative comparisons.
 
-Quotes are verbatim, including spelling. Each is followed by the participant's arm (T1 to T4 for Treatments 1 to 4) and the meal they chose. Table S2 gives the full text of every comment we quote. All materials to reproduce these analyses are available at <https://github.com/setgree/GBD-many-defaults>.
+All quotes are verbatim, and each is followed by the participant's arm (T1 to T4 for Treatments 1 to 4) and the meal they chose. Table S2 gives the full text of every comment we quote.
+
+All materials to reproduce these analyses are available at <https://github.com/setgree/GBD-many-defaults>.
 
 ```{r table-s1}
 kable(table_s1, align = "lcccccc",
-      caption = "Table S1. Codes assigned to participants' comments, by arm. Each cell counts participants whose comment received the code; a comment could receive several.") |> fit_columns(cap = 30)
+      caption = "Table S1. Codes assigned to participants' comments, separated by arm. Each cell counts participants whose comment received the code. Each comment could receive several codes.") |> fit_columns(cap = 30)
 ```
 
 # Theme 1. Many participants were dissatisfied with the food
@@ -65,7 +67,7 @@ kable(table_s1, align = "lcccccc",
 
 Others described rereading the instructions ("It took a few extra seconds to think about how it was worded and if I made the right choice." [T2, chicken]) or predicted trouble for other diners ("People are going to be disappointed because they don't read instructions." [T2, chicken]). A few objected to the default itself rather than the format: "If there are two choices, present each choices as equal alternative, not a default choice I have to opt out of." [T2, chicken]
 
-# Theme 3. Participants read the default as a message from the organizers
+# Theme 3. Participants took the default as a message from the organizers
 
 In Treatments 1, 3, and 4, `r n_default_or_pushed_outside_t2` participants commented on tofu being pre-selected or said they felt pushed toward it. Some took it as a sign of what the organizers wanted:
 
@@ -154,15 +156,14 @@ One tofu-choosing participant liked that the two meals were the same except for 
 - "I love tofu, but ONLY when it is cooked and cooked well. This was marinated tofu. Marinated in what?" [T4, chicken]
 - "I wish I could have asked about the tofu marinade because that might have garlic/onion in it." [T2, tofu]
 - "Hopefully they'd be able to remove the cilantro from the bahn mi, I'm highly allergic" [T3, chicken]
-- "It would be better if they indicated that the sauces come as a side." [T1, chicken]
 
 Another `r fmt_count(code_total("liked_descriptions"))` participants praised the ingredient lists.
 
 # Other remarks
 
-`r fmt_words(code_total("free_meal"), capitalize = TRUE)` participants said the meal being free, or being fed at all, made them content or shaped their choice. Some said they would not complain about a free meal ("If I'm not buying, I'm not complaining." [T1, chicken]; "It's free so I work with what they give and try not to complain unless it's going to cause an allergic reaction" [Control, tofu]). Free food also cut the other way. One participant liked tofu but wrote that "if I don't have to pay I'm choosing chicken" [Control, chicken], while another saw a free meal as a chance "to try something totally different" [T2, tofu].
+`r fmt_words(code_total("free_meal"), capitalize = TRUE)` participants said the meal being free, or being fed at all, made them content or shaped their choice. Some said they would not complain about a free meal ("If I'm not buying, I'm not complaining." [T1, chicken]; "It's free so I work with what they give and try not to complain unless it's going to cause an allergic reaction" [Control, tofu]). One participant liked tofu but wrote that "if I don't have to pay I'm choosing chicken" [Control, chicken], while another saw a free meal as a chance "to try something totally different" [T2, tofu].
 
-Two participants who chose tofu cited the chicken served at catered events ("The chicken is usually bad at catered events" [T1, tofu]; "Sometimes chicken is dry at these events, so I probably would have ordered the tofu anyway." [T4, tofu]).
+Two participants who chose tofu mentioned that chicken is often unpalatable in these settings ("The chicken is usually bad at catered events" [T1, tofu]; "Sometimes chicken is dry at these events, so I probably would have ordered the tofu anyway." [T4, tofu]).
 
 Some participants treated the scenario as real ("When am I going to get my meal?" [Control, chicken]; "Send me coupons" [T4, chicken]), and one said it was familiar ("this actually happens where i work." [T4, chicken]).
 
